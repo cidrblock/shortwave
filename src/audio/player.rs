@@ -24,8 +24,8 @@ use glib::subclass::prelude::*;
 use gtk::{gio, glib};
 
 use crate::api::{StationMetadata, SwStation};
-use crate::app::SwApplication;
 use crate::audio::*;
+use crate::database::SwLibrary;
 use crate::device::{SwCastSender, SwDevice, SwDeviceDiscovery, SwDeviceKind};
 use crate::path;
 use crate::settings::{Key, settings_manager};
@@ -561,7 +561,7 @@ impl SwPlayer {
         imp.stop_recording(imp::RecordingStopReason::Cancelled);
     }
 
-    pub fn restore_state(&self) {
+    pub fn restore_state(&self, library: &SwLibrary) {
         let imp = self.imp();
 
         // Restore volume
@@ -577,10 +577,8 @@ impl SwPlayer {
 
         match serde_json::from_str::<StationMetadata>(&json) {
             Ok(station_metadata) => {
-                let library_model = SwApplication::default().library().model();
-
                 let station =
-                    if let Some(station) = library_model.station(&station_metadata.stationuuid) {
+                    if let Some(station) = library.model().station(&station_metadata.stationuuid) {
                         // Try to reuse the station object from the library,
                         // since it's possible that it has a custom cover set
                         station

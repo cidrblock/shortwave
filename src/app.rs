@@ -199,7 +199,7 @@ mod imp {
             glib::spawn_future_local(fut);
 
             // Restore previously played station / volume
-            self.player().restore_state();
+            self.player().restore_state(&self.library());
 
             settings_manager::bind_property(
                 Key::BackgroundPlayback,
