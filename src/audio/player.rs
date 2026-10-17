@@ -18,7 +18,6 @@ use std::cell::{Cell, OnceCell, RefCell};
 use std::fs;
 
 use adw::prelude::*;
-use gettextrs::gettext;
 use glib::Properties;
 use glib::clone;
 use glib::subclass::prelude::*;
@@ -27,7 +26,6 @@ use gtk::{gio, glib};
 use crate::api::{StationMetadata, SwStation};
 use crate::app::SwApplication;
 use crate::audio::*;
-use crate::config;
 use crate::device::{SwCastSender, SwDevice, SwDeviceDiscovery, SwDeviceKind};
 use crate::path;
 use crate::settings::{Key, settings_manager};
@@ -316,13 +314,6 @@ mod imp {
             *self.playing_track.borrow_mut() = Some(track.clone());
             self.obj().notify_playing_track();
             self.obj().notify_has_playing_track();
-
-            // Show desktop notification
-            if settings_manager::boolean(Key::Notifications) {
-                let id = format!("{}.TrackNotification", *config::APP_ID);
-                SwApplication::default()
-                    .send_notification(Some(&id), &self.track_notification(&track));
-            }
         }
 
         fn gst_playback_change(&self, state: &SwPlaybackState) {
@@ -452,39 +443,6 @@ mod imp {
                     warn!("Unable to discard recorded data: {err}");
                 }
             }
-        }
-
-        fn track_notification(&self, track: &SwTrack) -> gio::Notification {
-            let notification = gio::Notification::new(&track.title());
-            notification.set_body(Some(&track.station().title()));
-
-            let icon = gio::ThemedIcon::new("emblem-music-symbolic");
-            notification.set_icon(&icon);
-
-            let target: glib::Variant = track.uuid().into();
-            notification.set_default_action_and_target_value("app.show-track", Some(&target));
-
-            if track.state() == SwRecordingState::Recording {
-                if self.obj().recording_mode() == SwRecordingMode::Decide {
-                    notification.add_button_with_target_value(
-                        &gettext("Save Track"),
-                        "app.save-track",
-                        Some(&target),
-                    );
-                }
-
-                if self.obj().recording_mode() == SwRecordingMode::Everything
-                    || self.obj().recording_mode() == SwRecordingMode::Decide
-                {
-                    notification.add_button_with_target_value(
-                        &gettext("Don’t Record"),
-                        "app.cancel-recording",
-                        Some(&target),
-                    );
-                }
-            }
-
-            notification
         }
     }
 }

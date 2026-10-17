@@ -28,7 +28,7 @@ use gtk::{gio, glib};
 
 use crate::api::cache;
 use crate::api::client;
-use crate::audio::{SwPlaybackState, SwPlayer, SwRecordingState, SwTrack};
+use crate::audio::{SwPlaybackState, SwPlayer, SwRecordingMode, SwRecordingState, SwTrack};
 use crate::config;
 use crate::database::SwLibrary;
 use crate::settings::*;
@@ -172,6 +172,18 @@ mod imp {
                 move |_| imp.update_inhibit()
             ));
 
+            self.player().connect_playing_track_notify(clone!(
+                #[weak(rename_to = imp)]
+                self,
+                move |player| {
+                    if settings_manager::boolean(Key::Notifications)
+                        && let Some(track) = player.playing_track()
+                    {
+                        imp.send_track_notification(&track);
+                    }
+                }
+            ));
+
             let fut = clone!(
                 #[weak(rename_to = imp)]
                 self,
@@ -234,6 +246,42 @@ mod imp {
 
         fn player(&self) -> SwPlayer {
             self.player.get().unwrap().clone()
+        }
+
+        fn send_track_notification(&self, track: &SwTrack) {
+            let notification = gio::Notification::new(&track.title());
+            notification.set_body(Some(&track.station().title()));
+
+            let icon = gio::ThemedIcon::new("emblem-music-symbolic");
+            notification.set_icon(&icon);
+
+            let target: glib::Variant = track.uuid().into();
+            notification.set_default_action_and_target_value("app.show-track", Some(&target));
+
+            if track.state() == SwRecordingState::Recording {
+                let recording_mode = self.player().recording_mode();
+
+                if recording_mode == SwRecordingMode::Decide {
+                    notification.add_button_with_target_value(
+                        &gettext("Save Track"),
+                        "app.save-track",
+                        Some(&target),
+                    );
+                }
+
+                if recording_mode == SwRecordingMode::Everything
+                    || recording_mode == SwRecordingMode::Decide
+                {
+                    notification.add_button_with_target_value(
+                        &gettext("Don’t Record"),
+                        "app.cancel-recording",
+                        Some(&target),
+                    );
+                }
+            }
+
+            let id = format!("{}.TrackNotification", *config::APP_ID);
+            self.obj().send_notification(Some(&id), &notification);
         }
 
         fn update_inhibit(&self) {
