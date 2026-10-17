@@ -182,3 +182,26 @@ pub fn register_coretext_fonts() {
         }
     }
 }
+
+#[cfg(windows)]
+pub fn register_pango_fonts() {
+    // We can't do the same for macOS, adding font files not supported for PangoCairoCoreTextFontMap
+    use pango::prelude::*;
+
+    let entries = crate::config::PREFIX
+        .parent()
+        .and_then(|p| std::fs::read_dir(p.join("fonts")).ok())
+        .into_iter()
+        .flatten()
+        .flatten();
+
+    for file in entries
+        .map(|e| e.path())
+        .filter(|p| p.extension().is_some_and(|ext| ext == "ttf"))
+    {
+        debug!("Register font: {:?}", file);
+        if let Err(err) = pangocairo::FontMap::default().add_font_file(&file) {
+            warn!("Unable to register font {:?}: {err}", file);
+        }
+    }
+}

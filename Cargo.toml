@@ -45,7 +45,7 @@ glycin = { package = "libglycin-rebind", version = "0.1.0" }
 glycin-gtk4 = { package = "libglycin-gtk4-rebind", version = "0.1.0" }
 gstreamer = { version = "0.25" }
 gstreamer-audio = { version = "0.25" }
-gtk = { version = "0.11", package = "gtk4", features = ["gnome_46"] }
+gtk = { version = "0.11", package = "gtk4", features = ["gnome_47"] }
 
 [target.'cfg(not(target_os = "windows"))'.dependencies]
 shumate = { version = "0.8", package = "libshumate" }
@@ -63,6 +63,8 @@ windows = { version = "0.62.2", features = [
     "Win32_System_WinRT",
 ] }
 gdk4-win32 = { version = "0.11", features = ["win32"] }
+pango = { version = "0.22", features = ["v1_56"] }
+pangocairo = "0.22"
 
 [target.'cfg(target_os = "macos")'.dependencies]
 block2 = "0.6"

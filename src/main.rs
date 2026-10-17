@@ -51,9 +51,11 @@ fn main() -> glib::ExitCode {
     // Initialize paths
     path::init().expect("Unable to create paths.");
 
-    // Register Adwaita fonts on macOS with CoreText
+    // Register Adwaita fonts on macOS/Windows
     #[cfg(target_os = "macos")]
     utils::register_coretext_fonts();
+    #[cfg(windows)]
+    utils::register_pango_fonts();
 
     // Initialize GTK
     gtk::init().unwrap_or_else(|_| panic!("Failed to initialize GTK."));
@@ -69,6 +71,12 @@ fn main() -> glib::ExitCode {
         // Match Linux font size (macOS defaults to 72 DPI, vs Linux 96 DPI)
         settings.set_gtk_xft_dpi(96 * 1024);
         settings.set_gtk_font_name(Some("Adwaita Sans 11"));
+    }
+    #[cfg(windows)]
+    if let Some(settings) = gtk::Settings::default() {
+        settings.set_gtk_font_name(Some("Adwaita Sans Text,Segoe UI 11"));
+        // Automatic mode results in blurry text on Windows with Adwaita Sans
+        settings.set_gtk_font_rendering(gtk::FontRendering::Manual);
     }
 
     // Initialize variables
