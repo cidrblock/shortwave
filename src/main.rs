@@ -82,6 +82,7 @@ fn main() -> glib::ExitCode {
 
         // Associate running process with the start menu shortcut
         // See: https://learn.microsoft.com/en-us/windows/win32/shell/appids
+        // TODO: Drop when https://gitlab.gnome.org/GNOME/glib/-/merge_requests/5332 is available
         if let Err(err) = unsafe {
             windows::Win32::UI::Shell::SetCurrentProcessExplicitAppUserModelID(
                 &windows::core::HSTRING::from(*config::APP_ID),
