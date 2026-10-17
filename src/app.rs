@@ -49,7 +49,7 @@ mod imp {
         #[property(get, set=Self::set_background_playback)]
         background_playback: Cell<bool>,
 
-        pub inhibit_cookie: Cell<u32>,
+        inhibit_cookie: Cell<u32>,
         pub background_hold: RefCell<Option<gio::ApplicationHoldGuard>>,
         #[cfg(all(unix, not(target_os = "macos")))]
         pub background_proxy: cell::OnceCell<ashpd::desktop::background::BackgroundProxy<'static>>,
@@ -166,6 +166,12 @@ mod imp {
             self.library.set(SwLibrary::default()).unwrap();
             self.player.set(SwPlayer::default()).unwrap();
 
+            self.player().connect_state_notify(clone!(
+                #[weak(rename_to = imp)]
+                self,
+                move |_| imp.update_inhibit()
+            ));
+
             let fut = clone!(
                 #[weak(rename_to = imp)]
                 self,
@@ -228,6 +234,33 @@ mod imp {
 
         fn player(&self) -> SwPlayer {
             self.player.get().unwrap().clone()
+        }
+
+        fn update_inhibit(&self) {
+            let obj = self.obj();
+
+            let inhibit = self.player().state() == SwPlaybackState::Playing;
+            let is_inhibited = self.inhibit_cookie.get() != 0;
+
+            if inhibit == is_inhibited {
+                return;
+            }
+
+            if inhibit {
+                debug!("Install inhibitor");
+
+                let cookie = obj.inhibit(
+                    obj.active_window().as_ref(),
+                    gtk::ApplicationInhibitFlags::SUSPEND,
+                    Some(&gettext("Active Playback")),
+                );
+                self.inhibit_cookie.set(cookie);
+            } else {
+                debug!("Remove inhibitor");
+
+                obj.uninhibit(self.inhibit_cookie.get());
+                self.inhibit_cookie.set(0);
+            }
         }
 
         fn set_background_playback(&self, enabled: bool) {
@@ -361,26 +394,6 @@ impl SwApplication {
 
             info!("Created application window.");
             window
-        }
-    }
-
-    pub fn set_inhibit(&self, inhibit: bool) {
-        let imp = self.imp();
-
-        if inhibit && imp.inhibit_cookie.get() == 0 {
-            debug!("Install inhibitor");
-
-            let cookie = self.inhibit(
-                Some(&self.application_window()),
-                gtk::ApplicationInhibitFlags::SUSPEND,
-                Some(&gettext("Active Playback")),
-            );
-            imp.inhibit_cookie.set(cookie);
-        } else if imp.inhibit_cookie.get() != 0 {
-            debug!("Remove inhibitor");
-
-            self.uninhibit(imp.inhibit_cookie.get());
-            imp.inhibit_cookie.set(0);
         }
     }
 

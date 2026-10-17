@@ -337,9 +337,6 @@ mod imp {
 
             self.state.set(*state);
             self.obj().notify_state();
-
-            // Inhibit session suspend when playback is active
-            SwApplication::default().set_inhibit(state == &SwPlaybackState::Playing);
         }
 
         fn gst_volume_change(&self, volume: f64) {
