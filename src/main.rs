@@ -73,10 +73,22 @@ fn main() -> glib::ExitCode {
         settings.set_gtk_font_name(Some("Adwaita Sans 11"));
     }
     #[cfg(windows)]
-    if let Some(settings) = gtk::Settings::default() {
-        settings.set_gtk_font_name(Some("Adwaita Sans Text,Segoe UI 11"));
-        // Automatic mode results in blurry text on Windows with Adwaita Sans
-        settings.set_gtk_font_rendering(gtk::FontRendering::Manual);
+    {
+        if let Some(settings) = gtk::Settings::default() {
+            settings.set_gtk_font_name(Some("Adwaita Sans Text,Segoe UI 11"));
+            // Automatic mode results in blurry text on Windows with Adwaita Sans
+            settings.set_gtk_font_rendering(gtk::FontRendering::Manual);
+        }
+
+        // Associate running process with the start menu shortcut
+        // See: https://learn.microsoft.com/en-us/windows/win32/shell/appids
+        if let Err(err) = unsafe {
+            windows::Win32::UI::Shell::SetCurrentProcessExplicitAppUserModelID(
+                &windows::core::HSTRING::from(*config::APP_ID),
+            )
+        } {
+            warn!("Unable to set AppUserModelID: {err}");
+        }
     }
 
     // Initialize variables

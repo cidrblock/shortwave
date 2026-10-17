@@ -24,7 +24,9 @@
             "NSUserNotificationAlertStyle": "alert"
           }
         },
-        "win": {}
+        "win": {
+          "app_user_model_id": "@APP_ID@"
+        }
       }
     }
   ]
