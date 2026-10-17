@@ -140,13 +140,6 @@ mod imp {
             // get to propagated to the backend if it's 0 / muted.
             self.volume.set(f64::NAN);
 
-            // Cleanup temporary recording directory
-            let mut path = path::DATA.clone();
-            path.push("recording");
-            if path.exists() {
-                fs::remove_dir_all(path).expect("Could not delete recording directory.");
-            }
-
             // Ensure temporary recording directory gsetting is set
             if settings_manager::string(Key::RecordingTrackDirectory).is_empty() {
                 settings_manager::set_string(
@@ -611,6 +604,16 @@ impl SwPlayer {
     pub fn cancel_recording(&self) {
         let imp = self.imp();
         imp.stop_recording(imp::RecordingStopReason::Cancelled);
+    }
+
+    pub fn cleanup_recording_dir(&self) {
+        let mut path = path::DATA.clone();
+        path.push("recording");
+        if path.exists()
+            && let Err(err) = fs::remove_dir_all(&path)
+        {
+            warn!("Could not delete recording directory: {err}");
+        }
     }
 
     pub fn restore_state(&self) {

@@ -177,6 +177,9 @@ mod imp {
             );
             glib::spawn_future_local(fut);
 
+            // Cleanup recordings from previous session
+            self.player.cleanup_recording_dir();
+
             // Restore previously played station / volume
             self.player.restore_state();
 
