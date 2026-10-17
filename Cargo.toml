@@ -58,12 +58,10 @@ mpris-server = "0.9"
 windows = { version = "0.62.2", features = [
     "Foundation",
     "Media",
+    "Media_Playback",
     "Storage_Streams",
-    "Win32_Foundation",
-    "Win32_System_WinRT",
     "Win32_UI_Shell",
 ] }
-gdk4-win32 = { version = "0.11", features = ["win32"] }
 pango = { version = "0.22", features = ["v1_56"] }
 pangocairo = "0.22"
 

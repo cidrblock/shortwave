@@ -31,7 +31,7 @@ use crate::config;
 use crate::device::{SwCastSender, SwDevice, SwDeviceDiscovery, SwDeviceKind};
 use crate::path;
 use crate::settings::{Key, settings_manager};
-use crate::ui::{DisplayError, SwApplicationWindow};
+use crate::ui::DisplayError;
 
 mod imp {
     use super::*;
@@ -167,6 +167,9 @@ mod imp {
             // Bind recording mode setting
             settings_manager::bind_property(Key::RecordingMode, &*self.obj(), "recording-mode");
 
+            // Platform media controls
+            self.init_media_controls();
+
             glib::timeout_add_seconds_local(
                 1,
                 clone!(
@@ -200,6 +203,31 @@ mod imp {
     }
 
     impl SwPlayer {
+        fn init_media_controls(&self) {
+            let player = self.obj().clone();
+
+            // MPRIS
+            #[cfg(all(unix, not(target_os = "macos")))]
+            glib::spawn_future_local(clone!(
+                #[weak]
+                player,
+                async move {
+                    media_controls::mpris::Mpris::start(&player)
+                        .await
+                        .handle_error("Unable to start MPRIS media controls");
+                }
+            ));
+
+            // MpNowPlaying
+            #[cfg(target_os = "macos")]
+            media_controls::mpnowplaying::MpNowPlaying::start(&player);
+
+            // SMTC
+            #[cfg(target_os = "windows")]
+            media_controls::smtc::Smtc::start(&player)
+                .handle_error("Unable to initialize SMTC media controls");
+        }
+
         fn has_station(&self) -> bool {
             self.obj().station().is_some()
         }
@@ -469,37 +497,6 @@ glib::wrapper! {
 }
 
 impl SwPlayer {
-    pub fn init_media_controls(&self, #[allow(unused)] window: &SwApplicationWindow) {
-        // MPRIS
-        #[cfg(all(unix, not(target_os = "macos")))]
-        gtk::glib::spawn_future_local(clone!(
-            #[weak(rename_to = player)]
-            self,
-            async move {
-                media_controls::mpris::Mpris::start(&player)
-                    .await
-                    .handle_error("Unable to start MPRIS media controls");
-            }
-        ));
-
-        // MpNowPlaying
-        #[cfg(target_os = "macos")]
-        media_controls::mpnowplaying::MpNowPlaying::start(self);
-
-        // SMTC
-        #[cfg(target_os = "windows")]
-        media_controls::smtc::Smtc::start(
-            self,
-            window
-                .surface()
-                .unwrap()
-                .downcast::<gdk4_win32::Win32Surface>()
-                .unwrap()
-                .handle(),
-        )
-        .handle_error("Unable to initialize SMTC media controls");
-    }
-
     pub async fn set_station(&self, station: SwStation) {
         debug!("Set station: {}", station.title());
         let imp = self.imp();

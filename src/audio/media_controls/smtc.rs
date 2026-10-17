@@ -20,6 +20,7 @@ use std::rc::Rc;
 use glib::clone;
 use gtk::glib;
 use windows::Foundation::TypedEventHandler;
+use windows::Media::Playback::MediaPlayer;
 use windows::Media::{
     MediaPlaybackStatus, MediaPlaybackType, SystemMediaTransportControls,
     SystemMediaTransportControlsButton, SystemMediaTransportControlsButtonPressedEventArgs,
@@ -27,8 +28,6 @@ use windows::Media::{
 use windows::Storage::Streams::{
     DataWriter, InMemoryRandomAccessStream, RandomAccessStreamReference,
 };
-use windows::Win32::Foundation::HWND;
-use windows::Win32::System::WinRT::ISystemMediaTransportControlsInterop;
 use windows::core::{HSTRING, Ref, Result};
 
 use crate::api::{StationCover, SwStation};
@@ -41,20 +40,18 @@ use crate::utils;
 
 #[derive(Debug, Clone)]
 pub struct Smtc {
+    _media_player: Rc<MediaPlayer>,
     controls: Rc<SystemMediaTransportControls>,
     player: SwPlayer,
     cover: Rc<RefCell<StationCover>>,
 }
 
 impl Smtc {
-    pub fn start(player: &SwPlayer, hwnd: HWND) -> Result<Self> {
-        let interop: ISystemMediaTransportControlsInterop = windows::core::factory::<
-            SystemMediaTransportControls,
-            ISystemMediaTransportControlsInterop,
-        >()?;
+    pub fn start(player: &SwPlayer) -> Result<Self> {
+        let media_player = MediaPlayer::new()?;
+        media_player.CommandManager()?.SetIsEnabled(false)?;
 
-        let controls: SystemMediaTransportControls = unsafe { interop.GetForWindow(hwnd)? };
-
+        let controls = media_player.SystemMediaTransportControls()?;
         controls
             .DisplayUpdater()?
             .SetType(MediaPlaybackType::Music)?;
@@ -65,6 +62,7 @@ impl Smtc {
         controls.SetIsStopEnabled(true)?;
 
         let controller = Self {
+            _media_player: Rc::new(media_player),
             controls: Rc::new(controls),
             player: player.clone(),
             cover: Rc::new(RefCell::new(StationCover::new(None, COVER_SIZE))),

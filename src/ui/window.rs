@@ -177,15 +177,7 @@ mod imp {
         }
     }
 
-    impl WidgetImpl for SwApplicationWindow {
-        fn realize(&self) {
-            self.parent_realize();
-
-            SwApplication::default()
-                .player()
-                .init_media_controls(&self.obj());
-        }
-    }
+    impl WidgetImpl for SwApplicationWindow {}
 
     impl WindowImpl for SwApplicationWindow {
         fn close_request(&self) -> glib::Propagation {
