@@ -469,10 +469,6 @@ glib::wrapper! {
 }
 
 impl SwPlayer {
-    pub fn new() -> Self {
-        glib::Object::new()
-    }
-
     pub fn init_media_controls(&self, #[allow(unused)] window: &SwApplicationWindow) {
         // MPRIS
         #[cfg(all(unix, not(target_os = "macos")))]
@@ -720,6 +716,6 @@ impl SwPlayer {
 
 impl Default for SwPlayer {
     fn default() -> Self {
-        Self::new()
+        glib::Object::new()
     }
 }

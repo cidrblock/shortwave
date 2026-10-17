@@ -40,10 +40,10 @@ mod imp {
     #[derive(Default, Properties)]
     #[properties(wrapper_type = super::SwApplication)]
     pub struct SwApplication {
-        #[property(get)]
-        library: SwLibrary,
-        #[property(get)]
-        player: SwPlayer,
+        #[property(get = Self::library)]
+        library: cell::OnceCell<SwLibrary>,
+        #[property(get = Self::player)]
+        player: cell::OnceCell<SwPlayer>,
         #[property(get)]
         rb_server: RefCell<Option<String>>,
         #[property(get, set=Self::set_background_playback)]
@@ -163,6 +163,9 @@ mod imp {
         fn startup(&self) {
             self.parent_startup();
 
+            self.library.set(SwLibrary::default()).unwrap();
+            self.player.set(SwPlayer::default()).unwrap();
+
             let fut = clone!(
                 #[weak(rename_to = imp)]
                 self,
@@ -178,7 +181,7 @@ mod imp {
             glib::spawn_future_local(fut);
 
             // Restore previously played station / volume
-            self.player.restore_state();
+            self.player().restore_state();
 
             settings_manager::bind_property(
                 Key::BackgroundPlayback,
@@ -219,6 +222,14 @@ mod imp {
     impl AdwApplicationImpl for SwApplication {}
 
     impl SwApplication {
+        fn library(&self) -> SwLibrary {
+            self.library.get().unwrap().clone()
+        }
+
+        fn player(&self) -> SwPlayer {
+            self.player.get().unwrap().clone()
+        }
+
         fn set_background_playback(&self, enabled: bool) {
             debug!("Enable background playback: {enabled}");
             self.background_playback.set(enabled);
@@ -305,7 +316,7 @@ mod imp {
             if let Some(rb_server) = &rb_server {
                 info!("Using radio-browser.info REST api: {rb_server}");
                 // Refresh library data
-                let _ = self.library.update_data().await;
+                let _ = self.library().update_data().await;
             } else {
                 warn!("Unable to find radio-browser.info server.");
             }
