@@ -116,8 +116,7 @@
                 <child>
                   <object class="GtkLabel" id="gadget_brand_label">
                     <attributes>
-                      <attribute name="font-desc" value="Cantarell Bold 9" />
-                      <attribute name="style" value="italic" />
+                      <attribute name="font-desc" value="Adwaita Sans Bold 9" />
                     </attributes>
                     <style>
                       <class name="dimmed" />
@@ -139,7 +138,7 @@
                         <property name="label" translatable="yes">No Playback</property>
                         <property name="ellipsize">end</property>
                         <attributes>
-                          <attribute name="font-desc" value="Nimbus Mono PS Bold 14" />
+                          <attribute name="font-desc" value="Adwaita Mono Bold 14" />
                         </attributes>
                         <binding name="label">
                           <lookup name="title" type="SwStation">
@@ -165,7 +164,7 @@
                             <property name="xalign">0</property>
                             <property name="use_markup">False</property>
                             <attributes>
-                              <attribute name="font-desc" value="Nimbus Mono PS Bold 12" />
+                              <attribute name="font-desc" value="Adwaita Mono Bold 12" />
                             </attributes>
                             <binding name="label">
                               <lookup name="title" type="SwTrack">
