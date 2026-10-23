@@ -71,7 +71,19 @@ fn main() -> glib::ExitCode {
         // Match Linux font size (macOS defaults to 72 DPI, vs Linux 96 DPI)
         settings.set_gtk_xft_dpi(96 * 1024);
         settings.set_gtk_font_name(Some("Adwaita Sans 11"));
+
+        // Workaround to fix AdwDialog animation glitches on macOS
+        // TODO: Remove once fixed: https://gitlab.gnome.org/GNOME/gtk/-/work_items/8416
+        let display = gtk::gdk::Display::default().unwrap();
+        let provider = gtk::CssProvider::new();
+        provider.load_from_string(".csd { border-radius: 1px; }");
+        gtk::style_context_add_provider_for_display(
+            &display,
+            &provider,
+            gtk::STYLE_PROVIDER_PRIORITY_APPLICATION,
+        );
     }
+
     #[cfg(windows)]
     {
         if let Some(settings) = gtk::Settings::default() {
