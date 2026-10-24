@@ -221,6 +221,26 @@ impl GstreamerBackend {
             debug!("Start pipeline...");
             let mut buffering_state = self.buffering_state.lock().unwrap();
             buffering_state.reset();
+
+            // Sinks can remember the device they were connected to, and explictely request
+            // the same device again, when a new stream gets played. Reset it, so the sink
+            // keeps following the default audio output device (#547).
+            let is_new_stream = self.pipeline.current_state() == gstreamer::State::Null;
+
+            // Does the "device" property exists, and is writable?
+            let audiosink = self.pipeline.by_name("audiosink").unwrap();
+            let has_device_property = audiosink.find_property("device").is_some_and(|p| {
+                p.value_type() == glib::Type::STRING
+                    && p.flags().contains(glib::ParamFlags::WRITABLE)
+            });
+
+            // Does the "device" property have a value set? -> Clear it.
+            if is_new_stream
+                && has_device_property
+                && audiosink.property::<Option<String>>("device").is_some()
+            {
+                audiosink.set_property("device", None::<String>);
+            }
         }
 
         if state == gstreamer::State::Null {
