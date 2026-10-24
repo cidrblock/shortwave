@@ -52,7 +52,7 @@ mod imp {
         inhibit_cookie: Cell<u32>,
         pub background_hold: RefCell<Option<gio::ApplicationHoldGuard>>,
         #[cfg(all(unix, not(target_os = "macos")))]
-        pub background_proxy: cell::OnceCell<ashpd::desktop::background::BackgroundProxy<'static>>,
+        pub background_proxy: cell::OnceCell<ashpd::desktop::background::BackgroundProxy>,
     }
 
     #[glib::object_subclass]
@@ -324,7 +324,7 @@ mod imp {
 
         #[cfg(all(unix, not(target_os = "macos")))]
         async fn setup_background_portal_proxy(&self) {
-            if !ashpd::is_sandboxed().await {
+            if !ashpd::is_sandboxed() {
                 debug!("Not sandboxed, not setting up background portal proxy.");
                 return;
             }
@@ -381,7 +381,12 @@ mod imp {
         async fn set_background_portal_status(&self, message: &str) {
             let message = crate::utils::ellipsize_end(message, 96);
             if let Some(proxy) = self.background_proxy.get()
-                && let Err(err) = proxy.set_status(&message).await
+                && let Err(err) = proxy
+                    .set_status(
+                        ashpd::desktop::background::SetStatusOptions::default()
+                            .set_message(&message),
+                    )
+                    .await
             {
                 warn!("Unable to update background portal status message: {err}");
             }
