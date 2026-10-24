@@ -17,12 +17,10 @@ RUST_BACKTRACE = "1"
 [target.unix.activation.env]
 GETTEXT_DIR = "$CONDA_PREFIX"
 MESON_PREFIX = "$CONDA_PREFIX"
-XDG_DATA_DIRS = "$CONDA_PREFIX/share:$XDG_DATA_DIRS"
 
 [target.win.activation.env]
 GETTEXT_DIR = "%CONDA_PREFIX%"
 MESON_PREFIX = "%CONDA_PREFIX%\\Library"
-XDG_DATA_DIRS = "%CONDA_PREFIX%\\Library\\share;%XDG_DATA_DIRS%"
 
 [tasks]
 setup = { cmd = "meson setup build --prefix=$MESON_PREFIX -Dprofile=development --reconfigure", outputs = [
