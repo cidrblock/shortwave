@@ -222,7 +222,7 @@ impl GstreamerBackend {
             let mut buffering_state = self.buffering_state.lock().unwrap();
             buffering_state.reset();
 
-            // Sinks can remember the device they were connected to, and explictely request
+            // Sinks can remember the device they were connected to, and explicitly request
             // the same device again, when a new stream gets played. Reset it, so the sink
             // keeps following the default audio output device (#547).
             let is_new_stream = self.pipeline.current_state() == gstreamer::State::Null;
