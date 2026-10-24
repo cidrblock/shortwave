@@ -79,7 +79,6 @@ requirements:
         - glycin-loaders
 
     - expat
-    - freetype
     - harfbuzz
     - zlib
   run:
