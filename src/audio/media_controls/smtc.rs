@@ -65,7 +65,10 @@ impl Smtc {
             _media_player: Rc::new(media_player),
             controls: Rc::new(controls),
             player: player.clone(),
-            cover: Rc::new(RefCell::new(StationCover::new(None, COVER_SIZE))),
+            cover: Rc::new(RefCell::new(StationCover::new(
+                player.station(),
+                COVER_SIZE,
+            ))),
         };
 
         // Shortwave side callbacks

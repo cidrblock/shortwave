@@ -55,7 +55,10 @@ impl MpNowPlaying {
         let controller = Self {
             info_center: Rc::new(info_center),
             player: player.clone(),
-            cover: Rc::new(RefCell::new(StationCover::new(None, COVER_SIZE))),
+            cover: Rc::new(RefCell::new(StationCover::new(
+                player.station(),
+                COVER_SIZE,
+            ))),
         };
 
         // Shortwave side callbacks

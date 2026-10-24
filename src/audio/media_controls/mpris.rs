@@ -60,7 +60,10 @@ impl Mpris {
         let server = Self {
             mpris: Rc::new(mpris),
             player: player.clone(),
-            cover: Rc::new(RefCell::new(StationCover::new(None, COVER_SIZE))),
+            cover: Rc::new(RefCell::new(StationCover::new(
+                player.station(),
+                COVER_SIZE,
+            ))),
         };
 
         // Shortwave side callbacks
