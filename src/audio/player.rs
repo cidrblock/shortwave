@@ -23,7 +23,7 @@ use glib::clone;
 use glib::subclass::prelude::*;
 use gtk::{gio, glib};
 
-use crate::api::{StationMetadata, SwStation};
+use crate::api::{StationCover, StationMetadata, SwStation};
 use crate::audio::*;
 use crate::database::SwLibrary;
 use crate::device::{SwCastSender, SwDevice, SwDeviceDiscovery, SwDeviceKind};
@@ -475,16 +475,12 @@ impl SwPlayer {
                 .borrow_mut()
                 .set_source_uri(url.as_ref());
 
+            // Cast messages are limited to 64 KiB, leave enough room for the other metadata
+            let cover = StationCover::new(Some(station.clone()), media_controls::COVER_SIZE);
+            let cover_url = cover.load_data_uri_async(Some(56 * 1024)).await;
+
             self.cast_sender()
-                .load_media(
-                    url.as_ref(),
-                    &station
-                        .metadata()
-                        .favicon
-                        .map(|u| u.to_string())
-                        .unwrap_or_default(),
-                    &station.title(),
-                )
+                .load_media(url.as_ref(), &cover_url, &station.title())
                 .await
                 .handle_error("Unable to load Google Cast media");
         } else {

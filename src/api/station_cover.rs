@@ -18,6 +18,7 @@ use std::hash::{DefaultHasher, Hash, Hasher};
 use std::sync::LazyLock;
 
 use anyhow::Result;
+use base64::prelude::*;
 use gdk::RGBA;
 use gsk::prelude::IsRenderNode;
 use gtk::gdk::Texture;
@@ -95,6 +96,59 @@ impl StationCover {
         Self::render_fallback_cover(&title, self.size)
     }
 
+    pub async fn load_texture_async(&self) -> Texture {
+        let title = self.station.as_ref().map(|s| s.title()).unwrap_or_default();
+
+        if let Some((key, source)) = self.resolve_cover_source() {
+            if let Ok(bytes) = cache::read_sync(&key)
+                && let Ok(texture) = Texture::from_bytes(&glib::Bytes::from_owned(bytes))
+            {
+                return texture;
+            }
+
+            match Self::render(source, key, self.size, self.cancellable.clone()).await {
+                Ok((texture, _bytes)) => return texture,
+                Err(e) => trace!("Unable to load cover: {e}"),
+            }
+        }
+
+        Self::render_fallback_cover(&title, self.size)
+    }
+
+    /// Returns the cover as png data uri downscaled to the largest size which fits into max_size
+    pub async fn load_data_uri_async(&self, max_size: Option<usize>) -> String {
+        let texture = self.load_texture_async().await;
+        let max_size = max_size.unwrap_or(usize::MAX);
+
+        // Size which should always fit, even if png can't compress the cover at all (worst case)
+        let min_size = ((max_size / 6) as f64).sqrt() as i32;
+
+        let mut size = self.size;
+        loop {
+            let rect = Rect::new(0.0, 0.0, size as f32, size as f32);
+            let node = TextureScaleNode::new(&texture, &rect, ScalingFilter::Trilinear);
+            let bytes = node_to_texture(node.upcast_ref(), size).save_to_png_bytes();
+
+            let data_uri = format!("data:image/png;base64,{}", BASE64_STANDARD.encode(bytes));
+            if data_uri.len() <= max_size || size <= min_size {
+                debug!(
+                    "Created cover data uri with {size}px / {} bytes (cover size: {}px, min size: {min_size}px, max size: {max_size} bytes)",
+                    data_uri.len(),
+                    self.size
+                );
+
+                if data_uri.len() > max_size {
+                    warn!("Cover data uri still exceeds max size at min size");
+                }
+
+                return data_uri;
+            }
+
+            // Too large, try again with 3/4 of the size, but never below min_size
+            size = (size * 3 / 4).max(min_size);
+        }
+    }
+
     pub fn load_bytes(&self, on_loaded: impl Fn(Vec<u8>) + 'static) -> Vec<u8> {
         let title = self.station.as_ref().map(|s| s.title()).unwrap_or_default();
 
@@ -144,18 +198,7 @@ impl StationCover {
         let cancellable = self.cancellable.clone();
 
         glib::spawn_future_local(async move {
-            let result: Result<(Texture, Vec<u8>)> = async {
-                let raw = match source {
-                    CoverSource::Custom(bytes) => utils::decode_untrusted_image(bytes).await?,
-                    CoverSource::Favicon(url) => {
-                        TEXTURE_LOADER
-                            .load_texture(&url, cancellable.clone())
-                            .await?
-                    }
-                };
-                Self::render_cover(key, raw, size).await
-            }
-            .await;
+            let result = Self::render(source, key, size, cancellable.clone()).await;
 
             if cancellable.is_cancelled() {
                 return;
@@ -166,6 +209,19 @@ impl StationCover {
                 Err(e) => trace!("Unable to load cover: {e}"),
             }
         });
+    }
+
+    async fn render(
+        source: CoverSource,
+        key: String,
+        size: i32,
+        cancellable: gio::Cancellable,
+    ) -> Result<(Texture, Vec<u8>)> {
+        let raw = match source {
+            CoverSource::Custom(bytes) => utils::decode_untrusted_image(bytes).await?,
+            CoverSource::Favicon(url) => TEXTURE_LOADER.load_texture(&url, cancellable).await?,
+        };
+        Self::render_cover(key, raw, size).await
     }
 
     async fn render_cover(key: String, favicon: Texture, size: i32) -> Result<(Texture, Vec<u8>)> {
