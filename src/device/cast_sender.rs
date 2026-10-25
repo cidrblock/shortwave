@@ -15,6 +15,7 @@
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 use std::cell::{Cell, RefCell};
+use std::net::IpAddr;
 
 use adw::prelude::*;
 use cast_sender::namespace::media::*;
@@ -126,7 +127,7 @@ impl SwCastSender {
         glib::Object::new()
     }
 
-    pub async fn connect(&self, ip: &str) -> Result<(), cast_sender::Error> {
+    pub async fn connect(&self, ip: IpAddr) -> Result<(), cast_sender::Error> {
         if self.is_connected() {
             self.disconnect().await;
         }

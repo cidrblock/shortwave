@@ -15,6 +15,7 @@
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 use std::cell::{Cell, OnceCell};
+use std::net::IpAddr;
 
 use adw::prelude::*;
 use glib::Properties;
@@ -56,13 +57,17 @@ glib::wrapper! {
 }
 
 impl SwDevice {
-    pub fn new(id: &str, kind: SwDeviceKind, name: &str, model: &str, address: &str) -> Self {
+    pub fn new(id: &str, kind: SwDeviceKind, name: &str, model: &str, address: &IpAddr) -> Self {
         glib::Object::builder()
             .property("id", id)
             .property("kind", kind)
             .property("name", name)
             .property("model", model)
-            .property("address", address)
+            .property("address", serde_json::to_string(address).unwrap())
             .build()
+    }
+
+    pub fn ip_addr(&self) -> IpAddr {
+        serde_json::from_str(&self.address()).expect("Could not deserialize address")
     }
 }

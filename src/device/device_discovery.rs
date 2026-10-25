@@ -71,12 +71,12 @@ mod imp {
 
             while let Ok(event) = receiver.recv_async().await {
                 if let ServiceEvent::ServiceResolved(info) = event {
-                    let host = info.get_addresses().iter().next().unwrap().to_string();
+                    let host = info.get_addresses().iter().next().unwrap().to_ip_addr();
 
                     let device = SwDevice::new(
                         info.get_property("id")
                             .map(|txt| txt.val_str())
-                            .unwrap_or(&host),
+                            .unwrap_or(&host.to_string()),
                         SwDeviceKind::Cast,
                         info.get_property("fn")
                             .map(|txt| txt.val_str())

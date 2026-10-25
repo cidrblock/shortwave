@@ -607,7 +607,7 @@ impl SwPlayer {
 
     pub async fn connect_device(&self, device: &SwDevice) -> Result<(), cast_sender::Error> {
         let result = match device.kind() {
-            SwDeviceKind::Cast => self.cast_sender().connect(&device.address()).await,
+            SwDeviceKind::Cast => self.cast_sender().connect(device.ip_addr()).await,
         };
 
         if result.is_ok() {
