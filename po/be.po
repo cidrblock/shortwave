@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: shortwave main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/Shortwave/issues\n"
-"POT-Creation-Date: 2026-07-23 09:41+0000\n"
-"PO-Revision-Date: 2026-08-14 23:13+0300\n"
+"POT-Creation-Date: 2026-09-10 18:18+0000\n"
+"PO-Revision-Date: 2026-10-31 22:32+0300\n"
 "Last-Translator: Yuras Shumovich <shumovichy@gmail.com>\n"
 "Language-Team: Belarusian <i18n-bel-gnome@googlegroups.com>\n"
 "Language: be\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
 "n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
-"X-Generator: Poedit 3.5\n"
+"X-Generator: Poedit 3.10\n"
 
 #: data/de.haeckerfelix.Shortwave.desktop.in.in:2
 msgid "@NAME@"
@@ -108,7 +108,7 @@ msgstr "URL трансляцыі"
 msgid "Add Station"
 msgstr "Дадаць станцыю"
 
-#: data/gtk/device_dialog.ui:7 data/gtk/player_view.ui:134
+#: data/gtk/device_dialog.ui:7 data/gtk/player_view.ui:135
 msgid "Connect Device"
 msgstr "Падключыць прыладу"
 
@@ -268,31 +268,31 @@ msgstr "_Акно"
 msgid "_Help"
 msgstr "_Даведка"
 
-#: data/gtk/player_gadget.ui:40 data/gtk/player_toolbar.ui:92
-#: data/gtk/player_view.ui:158 data/gtk/station_row.ui:86
+#: data/gtk/player_gadget.ui:40 data/gtk/player_toolbar.ui:93
+#: data/gtk/player_view.ui:159 data/gtk/station_row.ui:86
 msgid "Play"
 msgstr "Прайграваць"
 
-#: data/gtk/player_gadget.ui:55 data/gtk/player_toolbar.ui:106
-#: data/gtk/player_view.ui:172
+#: data/gtk/player_gadget.ui:55 data/gtk/player_toolbar.ui:107
+#: data/gtk/player_view.ui:173
 msgid "Stop"
 msgstr "Спыніць"
 
-#: data/gtk/player_gadget.ui:71 data/gtk/player_toolbar.ui:121
-#: data/gtk/player_view.ui:187
+#: data/gtk/player_gadget.ui:71 data/gtk/player_toolbar.ui:122
+#: data/gtk/player_view.ui:188
 msgid "Buffering…"
 msgstr "Буфераванне…"
 
 #: data/gtk/player_gadget.ui:139 data/gtk/player_toolbar.ui:29
-#: data/gtk/player_view.ui:58 src/app.rs:269
+#: data/gtk/player_view.ui:58 src/app.rs:268
 msgid "No Playback"
 msgstr "Не прайграецца"
 
-#: data/gtk/player_gadget.ui:198
+#: data/gtk/player_gadget.ui:199
 msgid "Close"
 msgstr "Закрыць"
 
-#: data/gtk/player_gadget.ui:209
+#: data/gtk/player_gadget.ui:210
 msgid "Restore Window"
 msgstr "Вярнуць звычайнае акно"
 
@@ -300,19 +300,19 @@ msgstr "Вярнуць звычайнае акно"
 msgid "Enable Gadget Mode"
 msgstr "Уключыць міні-прайгравальнік"
 
-#: data/gtk/player_view.ui:217
+#: data/gtk/player_view.ui:218
 msgid "Show Station Details"
 msgstr "Паказаць звесткі станцыі"
 
-#: data/gtk/player_view.ui:268
+#: data/gtk/player_view.ui:269
 msgid "No Tracks"
 msgstr "Трэкаў няма"
 
-#: data/gtk/player_view.ui:279
+#: data/gtk/player_view.ui:280
 msgid "Played tracks will appear here"
 msgstr "Тут будуць паказвацца прайграныя трэкі"
 
-#: data/gtk/player_view.ui:313
+#: data/gtk/player_view.ui:314
 msgid "An error occurred"
 msgstr "Адбылася памылка"
 
@@ -623,20 +623,20 @@ msgstr "Захаваны"
 msgid "Toggle Mute"
 msgstr "Укл/выкл гук"
 
-#: src/app.rs:85
+#: src/app.rs:84
 msgid "Track no longer available"
 msgstr "Трэк больш не даступны"
 
-#: src/app.rs:109 src/app.rs:133
+#: src/app.rs:108 src/app.rs:132
 msgid "This track is currently not being recorded"
 msgstr "Трэк запісаны ў часовы файл"
 
-#: src/app.rs:370
+#: src/app.rs:365
 msgid "Active Playback"
 msgstr "Прайграецца"
 
 #: src/audio/player.rs:455
-msgid "Don't Record"
+msgid "Don’t Record"
 msgstr "Не запісваць"
 
 #: src/audio/recording_state.rs:53 src/audio/recording_state.rs:55
@@ -673,7 +673,7 @@ msgstr "Назва трэка змяшчае слова са спіса ігна
 
 #: src/audio/recording_state.rs:73
 msgid ""
-"The track wasn't played from the beginning, so it can't be fully recorded"
+"The track wasn’t played from the beginning, so it can’t be fully recorded"
 msgstr "Трэк прайграваўся не з пачатку, яго нельга захаваць цалкам"
 
 #: src/audio/recording_state.rs:76
@@ -714,14 +714,15 @@ msgid "Donate"
 msgstr "Ахвяраванне грошай"
 
 #: src/ui/add_station_dialog.rs:92
+#, rust-format
 msgid ""
 "This station will only be added to your library. If you want it to be "
 "available to everyone, you should add it to the <a href=\"{}\">public "
 "database</a>."
 msgstr ""
 "Гэта станцыя будзе дададзена толькі ў вашу бібліятэку. Калі хочаце, каб "
-"станцыя была даступна для ўсіх, трэба дадаць яе ў <a "
-"href=\"{}\">агульнадаступную базу радыёстанцый</a>."
+"станцыя была даступна для ўсіх, трэба дадаць яе ў <a href=\"{}"
+"\">агульнадаступную базу радыёстанцый</a>."
 
 #: src/ui/add_station_dialog.rs:105
 msgid "Select Station Cover"
@@ -732,14 +733,17 @@ msgid "Show Details"
 msgstr "Паказаць звесткі"
 
 #: src/ui/pages/library_page.rs:114
+#, rust-format
 msgid "Welcome to {}"
 msgstr "Вітаем у {}"
 
 #: src/ui/pages/library_page.rs:121
+#, rust-format
 msgid "_About {}"
 msgstr "Пр_а {}"
 
 #: src/ui/pages/search_page.rs:107
+#, rust-format
 msgid ""
 "The displayed information is provided by {}.\n"
 "{} has no influence on the listed stations."
@@ -748,6 +752,7 @@ msgstr ""
 "{} не ўплывае на спіс станцый."
 
 #: src/ui/player/player_gadget.rs:68
+#, rust-format
 msgid "{} INTERNET RADIO"
 msgstr "ІНТЭРНЭТ-РАДЫЁ {}"
 
@@ -760,6 +765,7 @@ msgid "_Select"
 msgstr "_Выбраць"
 
 #: src/ui/preferences_dialog.rs:164
+#, rust-format
 msgid "{} min"
 msgid_plural "{} min"
 msgstr[0] "{} хв"
@@ -767,6 +773,7 @@ msgstr[1] "{} хв"
 msgstr[2] "{} хв"
 
 #: src/ui/preferences_dialog.rs:173
+#, rust-format
 msgid "{} sec"
 msgid_plural "{} sec"
 msgstr[0] "{} сек"
@@ -774,6 +781,7 @@ msgstr[1] "{} сек"
 msgstr[2] "{} сек"
 
 #: src/ui/station_dialog.rs:206
+#, rust-format
 msgid "{} kbit/s"
 msgstr "{} кбіт/с"
 
@@ -781,33 +789,38 @@ msgstr "{} кбіт/с"
 msgid "Copied"
 msgstr "Скапіявана"
 
-#: src/utils.rs:50
+#: src/utils.rs:56
+#, rust-format
 msgid "{} hour"
 msgid_plural "{} hours"
 msgstr[0] "{} гадзіна"
 msgstr[1] "{} гадзіны"
 msgstr[2] "{} гадзін"
 
-#: src/utils.rs:56
+#: src/utils.rs:62
+#, rust-format
 msgid "{} minute"
 msgid_plural "{} minutes"
 msgstr[0] "{} хвіліна"
 msgstr[1] "{} хвіліны"
 msgstr[2] "{} хвілін"
 
-#: src/utils.rs:61
+#: src/utils.rs:67
+#, rust-format
 msgid "{} second"
 msgid_plural "{} seconds"
 msgstr[0] "{} секунда"
 msgstr[1] "{} секунды"
 msgstr[2] "{} секунд"
 
-#: src/utils.rs:71
+#: src/utils.rs:77
+#, rust-format
 msgid "{hours} {mins} {secs}"
 msgstr "{hours} {mins} {secs}"
 
 #. Translators: Do NOT translate the content between '{' and '}', this is a variable name.
-#: src/utils.rs:79
+#: src/utils.rs:85
+#, rust-format
 msgid "{mins} {secs}"
 msgstr "{mins} {secs}"
 
