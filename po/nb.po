@@ -1,15 +1,15 @@
 # Norwegian Bokmål translation for shortwave.
 # Copyright (C) 2026 shortwave's COPYRIGHT HOLDER
 # This file is distributed under the same license as the shortwave package.
-# Kjartan Maraas <kjartan.maraas@proton.me>, 2026.
+# Kjartan Maraas <kmaraas@gnome.org>, 2026.
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: shortwave main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/Shortwave/issues\n"
-"POT-Creation-Date: 2026-01-12 20:45+0000\n"
-"PO-Revision-Date: 2026-05-14 23:18+0200\n"
-"Last-Translator: Kjartan Maraas <kjartan.maraas@proton.me>\n"
+"POT-Creation-Date: 2026-09-10 18:18+0000\n"
+"PO-Revision-Date: 2026-11-02 09:00+0100\n"
+"Last-Translator: Kjartan Maraas <kmaraas@gnome.org>\n"
 "Language-Team: Norwegian Bokmål <nb@li.org>\n"
 "Language: nb\n"
 "MIME-Version: 1.0\n"
@@ -18,7 +18,6 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #: data/de.haeckerfelix.Shortwave.desktop.in.in:2
-#: data/de.haeckerfelix.Shortwave.metainfo.xml.in.in:5
 msgid "@NAME@"
 msgstr "Kortbølge"
 
@@ -39,7 +38,7 @@ msgstr "Gradio;Radio;Strøm;Bølge;"
 
 #: data/de.haeckerfelix.Shortwave.metainfo.xml.in.in:12
 msgid ""
-"Shortwave is an internet radio player that provides access to a station "
+"@NAME@ is an internet radio player that provides access to a station "
 "database with over 50,000 stations."
 msgstr ""
 
@@ -78,37 +77,31 @@ msgstr ""
 
 #. Branding
 #: data/de.haeckerfelix.Shortwave.metainfo.xml.in.in:28
+#: data/de.haeckerfelix.Shortwave.metainfo.xml.in.in:30
 msgid "Felix Häcker"
-msgstr ""
+msgstr "Felix Häcker"
 
 #: data/gtk/add_station_dialog.ui:14
 msgid "Add Local Station"
-msgstr ""
+msgstr "Legg til lokal stasjon"
 
 #: data/gtk/add_station_dialog.ui:64
 msgid "Change Station Cover"
 msgstr ""
 
-#: data/gtk/add_station_dialog.ui:95
-msgid ""
-"This station will only be added to your library. If you want it to be "
-"available to everyone, you should add it to the <a href=\"https://www.radio-"
-"browser.info/add\">public database</a>."
-msgstr ""
-
-#: data/gtk/add_station_dialog.ui:107
+#: data/gtk/add_station_dialog.ui:106
 msgid "Name"
 msgstr "Navn"
 
-#: data/gtk/add_station_dialog.ui:115
+#: data/gtk/add_station_dialog.ui:114
 msgid "Stream URL"
-msgstr ""
+msgstr "Strømme-URL"
 
-#: data/gtk/add_station_dialog.ui:123
+#: data/gtk/add_station_dialog.ui:122
 msgid "Add Station"
 msgstr "Legg til stasjon"
 
-#: data/gtk/device_dialog.ui:7 data/gtk/player_view.ui:134
+#: data/gtk/device_dialog.ui:7 data/gtk/player_view.ui:135
 msgid "Connect Device"
 msgstr "Koble til enhet"
 
@@ -122,7 +115,7 @@ msgstr "Søk etter enheter"
 
 #: data/gtk/device_dialog.ui:41
 msgid "No Devices Available"
-msgstr ""
+msgstr "Ingen tilgjengelige enheter"
 
 #: data/gtk/device_dialog.ui:42
 msgid "No supported Google Cast device found"
@@ -130,103 +123,163 @@ msgstr ""
 
 #: data/gtk/device_indicator.ui:7
 msgid "Disconnect From Device"
-msgstr ""
+msgstr "Koble fra enhet"
 
-#: data/gtk/library_page.ui:4
-msgid "Shortwave"
-msgstr "Kortbølge"
-
-#: data/gtk/library_page.ui:15 data/gtk/search_page.ui:4
+#: data/gtk/library_page.ui:14 data/gtk/search_page.ui:4
 msgid "Browse Stations"
-msgstr ""
+msgstr "Bla gjennom stasjoner"
 
-#: data/gtk/library_page.ui:23
+#: data/gtk/library_page.ui:22
 msgid "Main Menu"
 msgstr "Hovedmeny"
 
-#: data/gtk/library_page.ui:92
+#: data/gtk/library_page.ui:91
 msgid "_Add New Stations"
-msgstr ""
+msgstr "_Legg til nye stasjoner"
 
-#: data/gtk/library_page.ui:115
+#: data/gtk/library_page.ui:114
 msgid "_Sorting"
 msgstr "_Sorterer"
 
-#: data/gtk/library_page.ui:118
+#: data/gtk/library_page.ui:117
 msgid "_Name"
 msgstr "_Navn"
 
-#: data/gtk/library_page.ui:123
+#: data/gtk/library_page.ui:122
 msgid "_Language"
 msgstr "_Språk"
 
-#: data/gtk/library_page.ui:128
+#: data/gtk/library_page.ui:127
 msgid "_Country"
 msgstr "_Land"
 
-#: data/gtk/library_page.ui:133
+#: data/gtk/library_page.ui:132
 msgid "S_tate"
-msgstr ""
+msgstr "S_tat"
 
-#: data/gtk/library_page.ui:138
+#: data/gtk/library_page.ui:137
 msgid "_Bitrate"
-msgstr ""
+msgstr "_Bitrate"
 
-#: data/gtk/library_page.ui:145
+#: data/gtk/library_page.ui:144
 msgid "_Ascending"
-msgstr ""
+msgstr "S_tigende"
 
-#: data/gtk/library_page.ui:150
+#: data/gtk/library_page.ui:149
 msgid "_Descending"
-msgstr ""
+msgstr "_Synkende"
 
-#: data/gtk/library_page.ui:159
-msgid "_Open radio-browser.info <sup>↗</sup>"
-msgstr ""
-
-#: data/gtk/library_page.ui:166
+#: data/gtk/library_page.ui:158
 msgid "_Preferences"
 msgstr "_Brukervalg"
 
-#: data/gtk/library_page.ui:170
+#: data/gtk/library_page.ui:162 data/gtk/menus.ui:96
 msgid "_Keyboard Shortcuts"
 msgstr "_Tastatursnarveier"
 
-#: data/gtk/library_page.ui:174
-msgid "_About Shortwave"
-msgstr "_Om Kortbølge"
-
-#: data/gtk/library_page.ui:178
+#: data/gtk/library_page.ui:166
 msgid "_Quit"
 msgstr "A_vslutt"
 
-#: data/gtk/library_page.ui:186
+#: data/gtk/library_page.ui:174 data/gtk/menus.ui:14
 msgid "Add _Local Station"
+msgstr "Legg til _lokal stasjon"
+
+#: data/gtk/menus.ui:5
+msgid "_Library"
+msgstr "Bib_liotek"
+
+#: data/gtk/menus.ui:8
+msgid "_Search Stations"
+msgstr "_Søk etter stasjoner"
+
+#: data/gtk/menus.ui:18
+msgid "Add _Public Station"
+msgstr "Legg til _offentlig stasjon"
+
+#: data/gtk/menus.ui:25
+msgid "_Edit"
+msgstr "R_ediger"
+
+#: data/gtk/menus.ui:28
+msgid "Undo"
+msgstr "Angre"
+
+#: data/gtk/menus.ui:32
+msgid "Redo"
+msgstr "Gjenopprett"
+
+#: data/gtk/menus.ui:38
+msgid "Cut"
+msgstr "Klipp ut"
+
+#: data/gtk/menus.ui:42 data/gtk/station_dialog.ui:231
+msgid "Copy"
+msgstr "Kopier"
+
+#: data/gtk/menus.ui:46
+msgid "Paste"
+msgstr "Lim inn"
+
+#: data/gtk/menus.ui:50
+msgid "Delete"
+msgstr "Slett"
+
+#: data/gtk/menus.ui:54
+msgid "Select All"
+msgstr "Velg alle"
+
+#: data/gtk/menus.ui:60
+msgid "_Playback"
+msgstr "Avs_pilling"
+
+#: data/gtk/menus.ui:63
+msgid "_Toggle Playback"
+msgstr "_Slå av/på avspilling"
+
+#: data/gtk/menus.ui:69
+msgid "Toggle _Mute"
 msgstr ""
 
-#: data/gtk/player_gadget.ui:40 data/gtk/player_toolbar.ui:92
-#: data/gtk/player_view.ui:158 data/gtk/station_row.ui:86
+#: data/gtk/menus.ui:73
+msgid "_Increase Volume"
+msgstr ""
+
+#: data/gtk/menus.ui:77
+msgid "_Decrease Volume"
+msgstr ""
+
+#: data/gtk/menus.ui:83
+msgid "_Connect Device"
+msgstr "_Koble til enhet"
+
+#: data/gtk/menus.ui:89
+msgid "_Window"
+msgstr "_Vindu"
+
+#: data/gtk/menus.ui:93
+msgid "_Help"
+msgstr "_Hjelp"
+
+#: data/gtk/player_gadget.ui:40 data/gtk/player_toolbar.ui:93
+#: data/gtk/player_view.ui:159 data/gtk/station_row.ui:86
 msgid "Play"
 msgstr "Spill"
 
-#: data/gtk/player_gadget.ui:55 data/gtk/player_toolbar.ui:106
-#: data/gtk/player_view.ui:172
+#: data/gtk/player_gadget.ui:55 data/gtk/player_toolbar.ui:107
+#: data/gtk/player_view.ui:173
 msgid "Stop"
 msgstr "Stopp"
 
-#: data/gtk/player_gadget.ui:71 data/gtk/player_toolbar.ui:121
-#: data/gtk/player_view.ui:187
+#: data/gtk/player_gadget.ui:71 data/gtk/player_toolbar.ui:122
+#: data/gtk/player_view.ui:188
 msgid "Buffering…"
 msgstr ""
 
-#: data/gtk/player_gadget.ui:118
-msgid "SHORTWAVE INTERNET RADIO"
-msgstr ""
-
-#: data/gtk/player_gadget.ui:140 data/gtk/player_toolbar.ui:29
-#: data/gtk/player_view.ui:58 src/app.rs:254
+#: data/gtk/player_gadget.ui:139 data/gtk/player_toolbar.ui:29
+#: data/gtk/player_view.ui:58 src/app.rs:268
 msgid "No Playback"
-msgstr ""
+msgstr "Ingen avspilling"
 
 #: data/gtk/player_gadget.ui:199
 msgid "Close"
@@ -240,19 +293,19 @@ msgstr "Gjenopprett vindu"
 msgid "Enable Gadget Mode"
 msgstr ""
 
-#: data/gtk/player_view.ui:217
+#: data/gtk/player_view.ui:218
 msgid "Show Station Details"
 msgstr ""
 
-#: data/gtk/player_view.ui:268
+#: data/gtk/player_view.ui:269
 msgid "No Tracks"
 msgstr "Ingen spor"
 
-#: data/gtk/player_view.ui:279
+#: data/gtk/player_view.ui:280
 msgid "Played tracks will appear here"
 msgstr ""
 
-#: data/gtk/player_view.ui:313
+#: data/gtk/player_view.ui:314
 msgid "An error occurred"
 msgstr ""
 
@@ -359,36 +412,29 @@ msgstr "Populære stasjoner"
 msgid "Discover New Stations"
 msgstr ""
 
-#: data/gtk/search_page.ui:118
-msgid ""
-"The displayed information is provided by <a href=\"https://www.radio-"
-"browser.info/\">radio-browser.info</a>.\n"
-"Shortwave has no influence on the listed stations."
-msgstr ""
-
-#: data/gtk/search_page.ui:184
+#: data/gtk/search_page.ui:182
 msgid "Loading…"
 msgstr "Laster …"
 
-#: data/gtk/search_page.ui:199
+#: data/gtk/search_page.ui:197
 msgid "No Results"
 msgstr "Ingen resultater"
 
-#: data/gtk/search_page.ui:200
+#: data/gtk/search_page.ui:198
 msgid ""
 "If the station you are looking for is missing, you can add it to the public "
 "database."
 msgstr ""
 
-#: data/gtk/search_page.ui:204
+#: data/gtk/search_page.ui:202
 msgid "Add Missing Station"
 msgstr ""
 
-#: data/gtk/search_page.ui:222
+#: data/gtk/search_page.ui:220
 msgid "Unable to Retrieve Station Data"
 msgstr ""
 
-#: data/gtk/search_page.ui:225
+#: data/gtk/search_page.ui:223
 msgid "Try Again"
 msgstr "Prøv igjen"
 
@@ -433,17 +479,17 @@ msgstr "Volum"
 
 #: data/gtk/shortcuts_dialog.ui:61
 msgctxt "shortcut window"
-msgid "Toggle mute"
+msgid "Increase volume"
 msgstr ""
 
 #: data/gtk/shortcuts_dialog.ui:67
 msgctxt "shortcut window"
-msgid "Increase volume"
+msgid "Decrease volume"
 msgstr ""
 
 #: data/gtk/shortcuts_dialog.ui:73
 msgctxt "shortcut window"
-msgid "Decrease volume"
+msgid "Toggle mute"
 msgstr ""
 
 #: data/gtk/station_dialog.ui:71
@@ -502,26 +548,22 @@ msgstr "Land"
 msgid "State"
 msgstr ""
 
-#: data/gtk/station_dialog.ui:216
+#: data/gtk/station_dialog.ui:200
 msgid "Audio"
 msgstr "Lyd"
 
-#: data/gtk/station_dialog.ui:219
+#: data/gtk/station_dialog.ui:203
 msgid "Bitrate"
 msgstr ""
 
-#: data/gtk/station_dialog.ui:230
+#: data/gtk/station_dialog.ui:214
 msgid "Codec"
 msgstr ""
 
 #. This is a noun/label for the station stream url
-#: data/gtk/station_dialog.ui:241
+#: data/gtk/station_dialog.ui:225
 msgid "Stream"
 msgstr ""
-
-#: data/gtk/station_dialog.ui:247
-msgid "Copy"
-msgstr "Kopier"
 
 #: data/gtk/track_dialog.ui:76
 msgid "Edit"
@@ -532,7 +574,7 @@ msgid "The recorded track has been saved"
 msgstr ""
 
 #: data/gtk/track_dialog.ui:139 data/gtk/track_dialog.ui:210
-#: data/gtk/track_row.ui:10 src/audio/player.rs:448
+#: data/gtk/track_row.ui:10 src/audio/player.rs:445
 msgid "Save Track"
 msgstr ""
 
@@ -564,82 +606,77 @@ msgstr "Lagret"
 msgid "Toggle Mute"
 msgstr ""
 
-#: src/app.rs:85
+#: src/app.rs:84
 msgid "Track no longer available"
 msgstr ""
 
-#: src/app.rs:109 src/app.rs:132
+#: src/app.rs:108 src/app.rs:132
 msgid "This track is currently not being recorded"
 msgstr ""
 
-#: src/app.rs:259
-#, rust-format
-msgid "Playing “{}”"
-msgstr ""
-
-#: src/app.rs:354
+#: src/app.rs:365
 msgid "Active Playback"
 msgstr ""
 
-#: src/audio/player.rs:458
-msgid "Don't Record"
+#: src/audio/player.rs:455
+msgid "Don’t Record"
 msgstr ""
 
-#: src/audio/recording_state.rs:54 src/audio/recording_state.rs:56
+#: src/audio/recording_state.rs:53 src/audio/recording_state.rs:55
 msgid "Not Recorded"
 msgstr ""
 
-#: src/audio/recording_state.rs:55
+#: src/audio/recording_state.rs:54
 msgid "Ignored Track"
 msgstr ""
 
-#: src/audio/recording_state.rs:58
+#: src/audio/recording_state.rs:57
 msgid "Recording…"
 msgstr ""
 
-#: src/audio/recording_state.rs:59 src/audio/recording_state.rs:60
+#: src/audio/recording_state.rs:58 src/audio/recording_state.rs:59
 msgid "Recorded"
 msgstr ""
 
-#: src/audio/recording_state.rs:62
+#: src/audio/recording_state.rs:61
 msgid "Below Threshold"
 msgstr ""
 
-#: src/audio/recording_state.rs:63
+#: src/audio/recording_state.rs:62
 msgid "Cancelled"
-msgstr ""
+msgstr "Avbrutt"
 
-#: src/audio/recording_state.rs:69
+#: src/audio/recording_state.rs:68
 msgid "Recording is deactivated in preferences"
 msgstr ""
 
-#: src/audio/recording_state.rs:71
+#: src/audio/recording_state.rs:70
 msgid "The track contains a word that is on the ignore list"
 msgstr ""
 
-#: src/audio/recording_state.rs:74
+#: src/audio/recording_state.rs:73
 msgid ""
-"The track wasn't played from the beginning, so it can't be fully recorded"
+"The track wasn’t played from the beginning, so it can’t be fully recorded"
 msgstr ""
 
-#: src/audio/recording_state.rs:77
+#: src/audio/recording_state.rs:76
 msgid "The track will be recorded until a new track gets played"
 msgstr ""
 
-#: src/audio/recording_state.rs:79
+#: src/audio/recording_state.rs:78
 msgid "The track has been temporarily recorded"
 msgstr ""
 
-#: src/audio/recording_state.rs:81
+#: src/audio/recording_state.rs:80
 msgid "The maximum recording duration has been reached"
 msgstr ""
 
-#: src/audio/recording_state.rs:84
+#: src/audio/recording_state.rs:83
 msgid ""
 "The track has been discarded as the duration was below the set threshold"
 msgstr ""
 
-#: src/audio/recording_state.rs:86
+#: src/audio/recording_state.rs:85
 msgid "Recording has been cancelled"
 msgstr ""
 
@@ -649,93 +686,114 @@ msgstr ""
 
 #: src/device/device_discovery.rs:86
 msgid "Unknown Model"
-msgstr ""
+msgstr "Ukjent modell"
 
-#: src/ui/about_dialog.rs:45
+#: src/ui/about_dialog.rs:55
 msgid "translator-credits"
-msgstr "Kjartan Maraas <kjartan.maraas@proton.me>"
+msgstr "Kjartan Maraas <kmaraas@gnome.org>"
 
-#: src/ui/about_dialog.rs:46
+#: src/ui/about_dialog.rs:56
 msgid "Donate"
 msgstr "Doner"
 
-#: src/ui/add_station_dialog.rs:94
+#: src/ui/add_station_dialog.rs:92
+#, rust-format
+msgid ""
+"This station will only be added to your library. If you want it to be "
+"available to everyone, you should add it to the <a href=\"{}\">public "
+"database</a>."
+msgstr ""
+
+#: src/ui/add_station_dialog.rs:105
 msgid "Select Station Cover"
 msgstr ""
 
-#: src/ui/display_error.rs:50
+#: src/ui/display_error.rs:51
 msgid "Show Details"
 msgstr "Vis detaljer"
 
-#: src/ui/pages/library_page.rs:111
+#: src/ui/pages/library_page.rs:114
 #, rust-format
 msgid "Welcome to {}"
 msgstr "Velkommen til {}"
 
-#: src/ui/preferences_dialog.rs:139
+#: src/ui/pages/library_page.rs:121
+#, rust-format
+msgid "_About {}"
+msgstr "_Om {}"
+
+#: src/ui/pages/search_page.rs:107
+#, rust-format
+msgid ""
+"The displayed information is provided by {}.\n"
+"{} has no influence on the listed stations."
+msgstr ""
+
+#: src/ui/player/player_gadget.rs:68
+#, rust-format
+msgid "{} INTERNET RADIO"
+msgstr "{} INTERNETTRADIO"
+
+#: src/ui/preferences_dialog.rs:140
 msgid "Select Save Directory"
 msgstr ""
 
-#: src/ui/preferences_dialog.rs:140
+#: src/ui/preferences_dialog.rs:141
 msgid "_Select"
-msgstr ""
+msgstr "_Velg"
 
-#: src/ui/preferences_dialog.rs:163
+#: src/ui/preferences_dialog.rs:164
 #, rust-format
 msgid "{} min"
 msgid_plural "{} min"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{} min"
+msgstr[1] "{} min"
 
-#: src/ui/preferences_dialog.rs:172
+#: src/ui/preferences_dialog.rs:173
 #, rust-format
 msgid "{} sec"
 msgid_plural "{} sec"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{} sek"
+msgstr[1] "{} sek"
 
-#: src/ui/station_dialog.rs:207
+#: src/ui/station_dialog.rs:206
 #, rust-format
 msgid "{} kbit/s"
 msgstr ""
 
-#: src/ui/station_dialog.rs:292
+#: src/ui/station_dialog.rs:308
 msgid "Copied"
 msgstr "Kopiert"
 
-#: src/ui/window.rs:226
-msgid "No Permission for Background Playback"
-msgstr ""
-
-#: src/ui/window.rs:228
-msgid "“Run in Background” must be allowed for this app in system settings."
-msgstr ""
-
-#: src/ui/window.rs:232
-msgid "Try Anyway"
-msgstr "Prøv likevel"
-
-#: src/ui/window.rs:233
-msgid "Disable Background Playback"
-msgstr ""
-
-#: src/utils.rs:51
+#: src/utils.rs:56
 #, rust-format
 msgid "{} hour"
 msgid_plural "{} hours"
-msgstr[0] ""
-msgstr[1] ""
-
-#: src/utils.rs:57
-#, rust-format
-msgid "{} minute"
-msgid_plural "{} minutes"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{} time"
+msgstr[1] "{} timer"
 
 #: src/utils.rs:62
 #, rust-format
+msgid "{} minute"
+msgid_plural "{} minutes"
+msgstr[0] "{} minutt"
+msgstr[1] "{} minutter"
+
+#: src/utils.rs:67
+#, rust-format
 msgid "{} second"
 msgid_plural "{} seconds"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{} sekund"
+msgstr[1] "{} sekunder"
+
+#: src/utils.rs:77
+#, rust-format
+msgid "{hours} {mins} {secs}"
+msgstr "{hours} {mins} {secs}"
+
+# Kortbølge
+#. Translators: Do NOT translate the content between '{' and '}', this is a variable name.
+#: src/utils.rs:85
+#, rust-format
+msgid "{mins} {secs}"
+msgstr "{mins} {secs}"
