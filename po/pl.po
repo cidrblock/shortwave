@@ -5,14 +5,15 @@
 # Aviary.pl <community-poland@mozilla.org>, 2020-2023.
 # Adam Lewicki <a.lewicki95@gmail.com>, 2025.
 # Victoria Niedzielska <victorian@gnome.org>, 2026.
+# Tomasz Bojanowski <tomasz@bojanowski.me>, 2026.
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: shortwave\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/Shortwave/issues\n"
-"POT-Creation-Date: 2026-06-25 23:19+0000\n"
-"PO-Revision-Date: 2026-07-14 22:49+0200\n"
-"Last-Translator: Victoria Niedzielska <victorian@gnome.org>\n"
+"POT-Creation-Date: 2026-09-10 18:18+0000\n"
+"PO-Revision-Date: 2026-11-04 22:37+0100\n"
+"Last-Translator: Tomasz Bojanowski <tomasz@bojanowski.me>\n"
 "Language-Team: Polish <https://l10n.gnome.org/teams/pl/>\n"
 "Language: pl\n"
 "MIME-Version: 1.0\n"
@@ -20,10 +21,9 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 "
 "|| n%100>=20) ? 1 : 2);\n"
-"X-Generator: Gtranslator 50.0\n"
+"X-Generator: Gtranslator 51.0\n"
 
 #: data/de.haeckerfelix.Shortwave.desktop.in.in:2
-#: data/de.haeckerfelix.Shortwave.metainfo.xml.in.in:5
 msgid "@NAME@"
 msgstr "@NAME@"
 
@@ -35,7 +35,7 @@ msgstr "Odtwarzacz radia internetowego"
 #: data/de.haeckerfelix.Shortwave.desktop.in.in:4
 #: data/de.haeckerfelix.Shortwave.metainfo.xml.in.in:10
 msgid "Listen to internet radio"
-msgstr "Słuchanie radia internetowego"
+msgstr "Słuchaj radia internetowego"
 
 #. Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
 #: data/de.haeckerfelix.Shortwave.desktop.in.in:13
@@ -45,11 +45,11 @@ msgstr ""
 
 #: data/de.haeckerfelix.Shortwave.metainfo.xml.in.in:12
 msgid ""
-"Shortwave is an internet radio player that provides access to a station "
+"@NAME@ is an internet radio player that provides access to a station "
 "database with over 50,000 stations."
 msgstr ""
-"Shortwave to odtwarzacz radia internetowego zapewniający dostęp do bazy "
-"ponad 50 000 stacji."
+"@NAME@ to odtwarzacz radia internetowego zapewniający dostęp do bazy ponad "
+"50 000 stacji."
 
 #: data/de.haeckerfelix.Shortwave.metainfo.xml.in.in:15
 msgid "Features:"
@@ -74,7 +74,7 @@ msgstr "Automatyczne rozpoznawanie utworów z możliwością ich zapisywania"
 #: data/de.haeckerfelix.Shortwave.metainfo.xml.in.in:20
 #: data/de.haeckerfelix.Shortwave.metainfo.xml.in.in:72
 msgid "Responsive application layout, compatible for small and large screens"
-msgstr "Interfejs zgodny z małymi i wielkimi ekranami"
+msgstr "Responsywny interfejs dostosowany do małych i dużych ekranów"
 
 #: data/de.haeckerfelix.Shortwave.metainfo.xml.in.in:21
 msgid "Play audio on supported network devices (e.g. Google Chromecasts)"
@@ -88,6 +88,7 @@ msgstr "Płynna integracja ze środowiskiem GNOME"
 
 #. Branding
 #: data/de.haeckerfelix.Shortwave.metainfo.xml.in.in:28
+#: data/de.haeckerfelix.Shortwave.metainfo.xml.in.in:30
 msgid "Felix Häcker"
 msgstr "Felix Häcker"
 
@@ -99,29 +100,19 @@ msgstr "Dodaj stację lokalną"
 msgid "Change Station Cover"
 msgstr "Zmień okładkę stacji"
 
-#: data/gtk/add_station_dialog.ui:95
-msgid ""
-"This station will only be added to your library. If you want it to be "
-"available to everyone, you should add it to the <a href=\"https://www.radio-"
-"browser.info/add\">public database</a>."
-msgstr ""
-"Ta stacja zostanie dodana tylko do Twojej biblioteki. Jeśli chcesz, aby była "
-"dostępna dla wszystkich, proszę ją dodać do <a href=\"https://www.radio-"
-"browser.info/add\">publicznej bazy danych</a>."
-
-#: data/gtk/add_station_dialog.ui:107
+#: data/gtk/add_station_dialog.ui:106
 msgid "Name"
 msgstr "Nazwa"
 
-#: data/gtk/add_station_dialog.ui:115
+#: data/gtk/add_station_dialog.ui:114
 msgid "Stream URL"
 msgstr "Adres URL strumienia"
 
-#: data/gtk/add_station_dialog.ui:123
+#: data/gtk/add_station_dialog.ui:122
 msgid "Add Station"
 msgstr "Dodaj stację"
 
-#: data/gtk/device_dialog.ui:7 data/gtk/player_view.ui:134
+#: data/gtk/device_dialog.ui:7 data/gtk/player_view.ui:135
 msgid "Connect Device"
 msgstr "Podłącz urządzenie"
 
@@ -143,101 +134,161 @@ msgstr "Nie znaleziono obsługiwanego urządzenia Google Cast"
 
 #: data/gtk/device_indicator.ui:7
 msgid "Disconnect From Device"
-msgstr "Rozłącz się z urządzeniem"
+msgstr "Odłącz urządzenie"
 
-#: data/gtk/library_page.ui:4
-msgid "Shortwave"
-msgstr "Shortwave"
-
-#: data/gtk/library_page.ui:15 data/gtk/search_page.ui:4
+#: data/gtk/library_page.ui:14 data/gtk/search_page.ui:4
 msgid "Browse Stations"
 msgstr "Przeglądaj stacje"
 
-#: data/gtk/library_page.ui:23
+#: data/gtk/library_page.ui:22
 msgid "Main Menu"
 msgstr "Menu główne"
 
-#: data/gtk/library_page.ui:92
+#: data/gtk/library_page.ui:91
 msgid "_Add New Stations"
-msgstr "_Dodaj nową stację"
+msgstr "_Dodaj nowe stacje"
 
-#: data/gtk/library_page.ui:115
+#: data/gtk/library_page.ui:114
 msgid "_Sorting"
 msgstr "_Sortowanie"
 
-#: data/gtk/library_page.ui:118
+#: data/gtk/library_page.ui:117
 msgid "_Name"
 msgstr "_Nazwa"
 
-#: data/gtk/library_page.ui:123
+#: data/gtk/library_page.ui:122
 msgid "_Language"
 msgstr "_Język"
 
-#: data/gtk/library_page.ui:128
+#: data/gtk/library_page.ui:127
 msgid "_Country"
 msgstr "_Kraj"
 
-#: data/gtk/library_page.ui:133
+#: data/gtk/library_page.ui:132
 msgid "S_tate"
 msgstr "St_an"
 
-#: data/gtk/library_page.ui:138
+#: data/gtk/library_page.ui:137
 msgid "_Bitrate"
 msgstr "_Szybkość strumienia"
 
-#: data/gtk/library_page.ui:145
+#: data/gtk/library_page.ui:144
 msgid "_Ascending"
 msgstr "_Rosnąco"
 
-#: data/gtk/library_page.ui:150
+#: data/gtk/library_page.ui:149
 msgid "_Descending"
 msgstr "_Malejąco"
 
-#: data/gtk/library_page.ui:159
-msgid "_Open radio-browser.info <sup>↗</sup>"
-msgstr "_Otwórz radio-browser.info <sup>↗</sup>"
-
-#: data/gtk/library_page.ui:166
+#: data/gtk/library_page.ui:158
 msgid "_Preferences"
 msgstr "_Preferencje"
 
-#: data/gtk/library_page.ui:170
+#: data/gtk/library_page.ui:162 data/gtk/menus.ui:96
 msgid "_Keyboard Shortcuts"
-msgstr "_Skróty klawiszowe"
+msgstr "Skróty _klawiszowe"
 
-#: data/gtk/library_page.ui:174
-msgid "_About Shortwave"
-msgstr "_O aplikacji"
-
-#: data/gtk/library_page.ui:178
+#: data/gtk/library_page.ui:166
 msgid "_Quit"
 msgstr "_Zakończ działanie"
 
-#: data/gtk/library_page.ui:186
+#: data/gtk/library_page.ui:174 data/gtk/menus.ui:14
 msgid "Add _Local Station"
-msgstr "Dodaj _stację lokalną"
+msgstr "Dodaj stację _lokalną"
 
-#: data/gtk/player_gadget.ui:40 data/gtk/player_toolbar.ui:92
-#: data/gtk/player_view.ui:158 data/gtk/station_row.ui:86
+#: data/gtk/menus.ui:5
+msgid "_Library"
+msgstr "Ko_lekcja"
+
+#: data/gtk/menus.ui:8
+msgid "_Search Stations"
+msgstr "_Wyszukaj stacje"
+
+#: data/gtk/menus.ui:18
+msgid "Add _Public Station"
+msgstr "Dodaj stację _publiczną"
+
+#: data/gtk/menus.ui:25
+msgid "_Edit"
+msgstr "_Modyfikuj"
+
+#: data/gtk/menus.ui:28
+msgid "Undo"
+msgstr "Cofnij"
+
+#: data/gtk/menus.ui:32
+msgid "Redo"
+msgstr "Ponów"
+
+#: data/gtk/menus.ui:38
+msgid "Cut"
+msgstr "Wytnij"
+
+#: data/gtk/menus.ui:42 data/gtk/station_dialog.ui:231
+msgid "Copy"
+msgstr "Skopiuj"
+
+#: data/gtk/menus.ui:46
+msgid "Paste"
+msgstr "Wklej"
+
+#: data/gtk/menus.ui:50
+msgid "Delete"
+msgstr "Usuń"
+
+#: data/gtk/menus.ui:54
+msgid "Select All"
+msgstr "Zaznacz wszystko"
+
+#: data/gtk/menus.ui:60
+msgid "_Playback"
+msgstr "Odtwa_rzanie"
+
+#: data/gtk/menus.ui:63
+msgid "_Toggle Playback"
+msgstr "Przełącz od_twarzanie"
+
+#: data/gtk/menus.ui:69
+msgid "Toggle _Mute"
+msgstr "Przełącz _wyciszenie"
+
+#: data/gtk/menus.ui:73
+msgid "_Increase Volume"
+msgstr "Zwiększ _głośność"
+
+#: data/gtk/menus.ui:77
+msgid "_Decrease Volume"
+msgstr "Z_mniejsz głośność"
+
+#: data/gtk/menus.ui:83
+msgid "_Connect Device"
+msgstr "_Podłącz urządzenie"
+
+#: data/gtk/menus.ui:89
+msgid "_Window"
+msgstr "_Okno"
+
+#: data/gtk/menus.ui:93
+msgid "_Help"
+msgstr "Pomo_c"
+
+#: data/gtk/player_gadget.ui:40 data/gtk/player_toolbar.ui:93
+#: data/gtk/player_view.ui:159 data/gtk/station_row.ui:86
 msgid "Play"
 msgstr "Odtwórz"
 
-#: data/gtk/player_gadget.ui:55 data/gtk/player_toolbar.ui:106
-#: data/gtk/player_view.ui:172
+#: data/gtk/player_gadget.ui:55 data/gtk/player_toolbar.ui:107
+#: data/gtk/player_view.ui:173
 msgid "Stop"
 msgstr "Zatrzymaj"
 
-#: data/gtk/player_gadget.ui:71 data/gtk/player_toolbar.ui:121
-#: data/gtk/player_view.ui:187
+#: data/gtk/player_gadget.ui:71 data/gtk/player_toolbar.ui:122
+#: data/gtk/player_view.ui:188
 msgid "Buffering…"
 msgstr "Buforowanie…"
 
-#: data/gtk/player_gadget.ui:118
-msgid "SHORTWAVE INTERNET RADIO"
-msgstr "RADIO INTERNETOWE SHORTWAVE"
-
-#: data/gtk/player_gadget.ui:140 data/gtk/player_toolbar.ui:29
-#: data/gtk/player_view.ui:58 src/app.rs:257
+#: data/gtk/player_gadget.ui:139 data/gtk/player_toolbar.ui:29
+#: data/gtk/player_view.ui:58 src/app.rs:268
 msgid "No Playback"
 msgstr "Brak odtwarzania"
 
@@ -253,19 +304,19 @@ msgstr "Przywróć okno"
 msgid "Enable Gadget Mode"
 msgstr "Włącz tryb gadżetowy"
 
-#: data/gtk/player_view.ui:217
+#: data/gtk/player_view.ui:218
 msgid "Show Station Details"
 msgstr "Wyświetl informacje o stacji"
 
-#: data/gtk/player_view.ui:268
+#: data/gtk/player_view.ui:269
 msgid "No Tracks"
 msgstr "Brak utworów"
 
-#: data/gtk/player_view.ui:279
+#: data/gtk/player_view.ui:280
 msgid "Played tracks will appear here"
-msgstr "Odtwarzane utwory pojawią się tutaj"
+msgstr "Odtworzone utwory pojawią się tutaj"
 
-#: data/gtk/player_view.ui:313
+#: data/gtk/player_view.ui:314
 msgid "An error occurred"
 msgstr "Wystąpił błąd"
 
@@ -283,7 +334,7 @@ msgstr "_Odtwarzanie w tle"
 
 #: data/gtk/preferences_dialog.ui:16
 msgid "Playback continues when window is closed"
-msgstr "Odtwarzanie kontynuuje w tle, gdy okno jest zamknięte"
+msgstr "Odtwarzanie dalej trwa po zamknięciu okna"
 
 #: data/gtk/preferences_dialog.ui:28
 msgid "_Notifications"
@@ -291,7 +342,7 @@ msgstr "_Powiadomienia"
 
 #: data/gtk/preferences_dialog.ui:29
 msgid "Show desktop notifications when a new track gets played"
-msgstr "Wyświetl powiadomienia na pulpicie, gdy odtwarzany jest nowy utwór"
+msgstr "Powiadomienie na pulpicie przy każdym nowym utworze"
 
 #. Translators: This is a noun / preferences group title
 #: data/gtk/preferences_dialog.ui:43
@@ -303,8 +354,8 @@ msgid ""
 "Tracks are automatically recognised based on the station stream metadata and "
 "can be saved."
 msgstr ""
-"Utwory są automatycznie rozpoznawane za pomocą metadanych transmisji stacji "
-"i mogą zostać zapisane."
+"Utwory są automatycznie rozpoznawane na podstawie metadanych strumienia "
+"stacji i mogą zostać zapisane."
 
 #: data/gtk/preferences_dialog.ui:47
 msgid "Track _Directory"
@@ -329,7 +380,7 @@ msgstr "Utwory są nagrywane tymczasowo i w razie potrzeby można je zapisać"
 
 #: data/gtk/preferences_dialog.ui:100
 msgid "Record N_othing"
-msgstr "N_ie nagrywaj nic"
+msgstr "_Nie nagrywaj niczego"
 
 #: data/gtk/preferences_dialog.ui:101
 msgid "Stations are played without recording"
@@ -368,7 +419,7 @@ msgstr "Filtry wyszukiwania"
 
 #: data/gtk/search_page.ui:55
 msgid "Discover over 50,000 public stations"
-msgstr "Odkrywaj ponad 50 000 publicznych stacji"
+msgstr "Odkrywaj ponad 50 000 publicznych stacji"
 
 #: data/gtk/search_page.ui:73
 msgid "Popular Stations"
@@ -378,43 +429,32 @@ msgstr "Popularne stacje"
 msgid "Discover New Stations"
 msgstr "Odkrywaj nowe stacje"
 
-#: data/gtk/search_page.ui:118
-msgid ""
-"The displayed information is provided by <a href=\"https://www.radio-"
-"browser.info/\">radio-browser.info</a>.\n"
-"Shortwave has no influence on the listed stations."
-msgstr ""
-"Wyświetlane informacje pochodzą ze strony <a href=\"https://www.radio-"
-"browser.info/\">radio-browser.info</a>.\n"
-"Shortwave nie ma wpływu na wymienione stacje."
-
-#: data/gtk/search_page.ui:184
+#: data/gtk/search_page.ui:182
 msgid "Loading…"
 msgstr "Wczytywanie…"
 
-#: data/gtk/search_page.ui:199
+#: data/gtk/search_page.ui:197
 msgid "No Results"
 msgstr "Brak wyników"
 
-#: data/gtk/search_page.ui:200
+#: data/gtk/search_page.ui:198
 msgid ""
 "If the station you are looking for is missing, you can add it to the public "
 "database."
 msgstr ""
-"Jeśli stacja, której szukasz nie istnieje, możesz dodać ją do publicznej "
-"bazy danych."
+"Jeśli poszukiwanej stacji brakuje, można ją dodać do publicznej bazy danych."
 
-#: data/gtk/search_page.ui:204
+#: data/gtk/search_page.ui:202
 msgid "Add Missing Station"
-msgstr "Dodaj brakujące stacje"
+msgstr "Dodaj brakującą stację"
 
-#: data/gtk/search_page.ui:222
+#: data/gtk/search_page.ui:220
 msgid "Unable to Retrieve Station Data"
-msgstr "Nie można odebrać danych stacji"
+msgstr "Nie można pobrać danych stacji"
 
-#: data/gtk/search_page.ui:225
+#: data/gtk/search_page.ui:223
 msgid "Try Again"
-msgstr "Proszę spróbować ponownie"
+msgstr "Spróbuj ponownie"
 
 #: data/gtk/shortcuts_dialog.ui:9
 msgctxt "shortcut window"
@@ -457,22 +497,22 @@ msgstr "Głośność"
 
 #: data/gtk/shortcuts_dialog.ui:61
 msgctxt "shortcut window"
-msgid "Toggle mute"
-msgstr "Przełączenie wyciszenia"
+msgid "Increase volume"
+msgstr "Zwiększenie głośności"
 
 #: data/gtk/shortcuts_dialog.ui:67
 msgctxt "shortcut window"
-msgid "Increase volume"
-msgstr "Zwiększanie głośności"
+msgid "Decrease volume"
+msgstr "Zmniejszenie głośności"
 
 #: data/gtk/shortcuts_dialog.ui:73
 msgctxt "shortcut window"
-msgid "Decrease volume"
-msgstr "Zmniejszanie głośności"
+msgid "Toggle mute"
+msgstr "Przełączenie wyciszenia"
 
 #: data/gtk/station_dialog.ui:71
 msgid "_Play"
-msgstr "_Odtwarzaj"
+msgstr "_Odtwórz"
 
 #: data/gtk/station_dialog.ui:82
 msgid "_Add to Library"
@@ -491,8 +531,7 @@ msgid ""
 "This station exists only in your library, and is not part of the public "
 "database"
 msgstr ""
-"Ta stacja istnieje tylko w Twojej bibliotece i nie jest częścią publicznej "
-"bazy danych"
+"Ta stacja istnieje tylko w kolekcji i nie jest częścią publicznej bazy danych"
 
 #: data/gtk/station_dialog.ui:126 data/gtk/station_row.ui:69
 msgid "Orphaned Station"
@@ -547,10 +586,6 @@ msgstr "Kodek"
 msgid "Stream"
 msgstr "Strumień"
 
-#: data/gtk/station_dialog.ui:231
-msgid "Copy"
-msgstr "Skopiuj"
-
 #: data/gtk/track_dialog.ui:76
 msgid "Edit"
 msgstr "Modyfikuj"
@@ -560,7 +595,7 @@ msgid "The recorded track has been saved"
 msgstr "Nagrany utwór został zapisany"
 
 #: data/gtk/track_dialog.ui:139 data/gtk/track_dialog.ui:210
-#: data/gtk/track_row.ui:10 src/audio/player.rs:448
+#: data/gtk/track_row.ui:10 src/audio/player.rs:445
 msgid "Save Track"
 msgstr "Zapisz utwór"
 
@@ -578,11 +613,11 @@ msgstr "Stacja"
 
 #: data/gtk/track_dialog.ui:211
 msgid "Save this track when recording is complete"
-msgstr "Zapisz ten utwór po zakończeniu nagrywania"
+msgstr "Utwór zostanie zapisany po zakończeniu nagrywania"
 
 #: data/gtk/track_dialog.ui:225
 msgid "Recording behaviour can be changed in <a href=\"\">preferences</a>"
-msgstr "Zachowanie nagrywania można zmienić w <a href=\"\">preferencjach\t</a>"
+msgstr "Zachowanie nagrywania można zmienić w <a href=\"\">preferencjach</a>"
 
 #: data/gtk/track_row.ui:21
 msgid "Saved"
@@ -592,78 +627,78 @@ msgstr "Zapisano"
 msgid "Toggle Mute"
 msgstr "Przełącz wyciszenie"
 
-#: src/app.rs:85
+#: src/app.rs:84
 msgid "Track no longer available"
 msgstr "Utwór nie jest już dostępny"
 
-#: src/app.rs:109 src/app.rs:132
+#: src/app.rs:108 src/app.rs:132
 msgid "This track is currently not being recorded"
 msgstr "Ten utwór nie jest obecnie nagrywany"
 
-#: src/app.rs:358
+#: src/app.rs:365
 msgid "Active Playback"
 msgstr "Aktywne odtwarzanie"
 
-#: src/audio/player.rs:458
-msgid "Don't Record"
+#: src/audio/player.rs:455
+msgid "Don’t Record"
 msgstr "Nie nagrywaj"
 
-#: src/audio/recording_state.rs:54 src/audio/recording_state.rs:56
+#: src/audio/recording_state.rs:53 src/audio/recording_state.rs:55
 msgid "Not Recorded"
 msgstr "Nie nagrano"
 
-#: src/audio/recording_state.rs:55
+#: src/audio/recording_state.rs:54
 msgid "Ignored Track"
 msgstr "Pominięty utwór"
 
-#: src/audio/recording_state.rs:58
+#: src/audio/recording_state.rs:57
 msgid "Recording…"
 msgstr "Nagrywanie…"
 
-#: src/audio/recording_state.rs:59 src/audio/recording_state.rs:60
+#: src/audio/recording_state.rs:58 src/audio/recording_state.rs:59
 msgid "Recorded"
 msgstr "Nagrano"
 
-#: src/audio/recording_state.rs:62
+#: src/audio/recording_state.rs:61
 msgid "Below Threshold"
 msgstr "Poniżej progu"
 
-#: src/audio/recording_state.rs:63
+#: src/audio/recording_state.rs:62
 msgid "Cancelled"
 msgstr "Anulowano"
 
-#: src/audio/recording_state.rs:69
+#: src/audio/recording_state.rs:68
 msgid "Recording is deactivated in preferences"
 msgstr "Nagrywanie jest wyłączone w preferencjach"
 
-#: src/audio/recording_state.rs:71
+#: src/audio/recording_state.rs:70
 msgid "The track contains a word that is on the ignore list"
 msgstr "Utwór zawiera słowo, które znajduje się na liście ignorowanych"
 
-#: src/audio/recording_state.rs:74
+#: src/audio/recording_state.rs:73
 msgid ""
-"The track wasn't played from the beginning, so it can't be fully recorded"
+"The track wasn’t played from the beginning, so it can’t be fully recorded"
 msgstr ""
 "Utwór nie był odtwarzany od początku, więc nie można go w całości nagrać"
 
-#: src/audio/recording_state.rs:77
+#: src/audio/recording_state.rs:76
 msgid "The track will be recorded until a new track gets played"
 msgstr "Utwór będzie nagrywany do momentu odtworzenia nowego utworu"
 
-#: src/audio/recording_state.rs:79
+#: src/audio/recording_state.rs:78
 msgid "The track has been temporarily recorded"
 msgstr "Utwór został tymczasowo nagrany"
 
-#: src/audio/recording_state.rs:81
+#: src/audio/recording_state.rs:80
 msgid "The maximum recording duration has been reached"
 msgstr "Osiągnięto maksymalny czas trwania nagrania"
 
-#: src/audio/recording_state.rs:84
+#: src/audio/recording_state.rs:83
 msgid ""
 "The track has been discarded as the duration was below the set threshold"
 msgstr "Odrzucono utwór, ponieważ czas trwania był poniżej ustawionego progu"
 
-#: src/audio/recording_state.rs:86
+#: src/audio/recording_state.rs:85
 msgid "Recording has been cancelled"
 msgstr "Nagrywanie zostało anulowane"
 
@@ -675,40 +710,70 @@ msgstr "Urządzenie Google Cast"
 msgid "Unknown Model"
 msgstr "Nieznany model"
 
-#: src/ui/about_dialog.rs:45
+#: src/ui/about_dialog.rs:55
 msgid "translator-credits"
 msgstr ""
 "Piotr Drąg <piotrdrag@gmail.com>, 2020-2023\n"
 "Aviary.pl <community-poland@mozilla.org>, 2020-2023\n"
 "Adam Lewicki <a.lewicki95@gmail.com>, 2025\n"
-"Victoria Niedzielska <victorian@gnome.org>, 2026"
+"Victoria Niedzielska <victorian@gnome.org>, 2026\n"
+"Tomasz Bojanowski, 2026"
 
-#: src/ui/about_dialog.rs:46
+#: src/ui/about_dialog.rs:56
 msgid "Donate"
 msgstr "Przekaż datek"
 
-#: src/ui/add_station_dialog.rs:94
+#: src/ui/add_station_dialog.rs:92
+#, rust-format
+msgid ""
+"This station will only be added to your library. If you want it to be "
+"available to everyone, you should add it to the <a href=\"{}\">public "
+"database</a>."
+msgstr ""
+"Ta stacja zostanie dodana tylko do kolekcji. Aby była dostępna dla "
+"wszystkich, należy ją dodać do <a href=\"{}\">publicznej bazy danych</a>."
+
+#: src/ui/add_station_dialog.rs:105
 msgid "Select Station Cover"
 msgstr "Wybierz okładkę stacji"
 
-#: src/ui/display_error.rs:50
+#: src/ui/display_error.rs:51
 msgid "Show Details"
 msgstr "Wyświetl szczegóły"
 
-#: src/ui/pages/library_page.rs:111
+#: src/ui/pages/library_page.rs:114
 #, rust-format
 msgid "Welcome to {}"
-msgstr "Witamy w {}"
+msgstr "Witamy w aplikacji {}"
 
-#: src/ui/preferences_dialog.rs:139
+#: src/ui/pages/library_page.rs:121
+#, rust-format
+msgid "_About {}"
+msgstr "_O aplikacji {}"
+
+#: src/ui/pages/search_page.rs:107
+#, rust-format
+msgid ""
+"The displayed information is provided by {}.\n"
+"{} has no influence on the listed stations."
+msgstr ""
+"Wyświetlane informacje pochodzą ze strony {}.\n"
+"Aplikacja {} nie ma wpływu na wymienione stacje."
+
+#: src/ui/player/player_gadget.rs:68
+#, rust-format
+msgid "{} INTERNET RADIO"
+msgstr "RADIO INTERNETOWE {}"
+
+#: src/ui/preferences_dialog.rs:140
 msgid "Select Save Directory"
 msgstr "Wybierz katalog do zapisywania"
 
-#: src/ui/preferences_dialog.rs:140
+#: src/ui/preferences_dialog.rs:141
 msgid "_Select"
 msgstr "_Wybierz"
 
-#: src/ui/preferences_dialog.rs:163
+#: src/ui/preferences_dialog.rs:164
 #, rust-format
 msgid "{} min"
 msgid_plural "{} min"
@@ -716,7 +781,7 @@ msgstr[0] "{} min"
 msgstr[1] "{} min"
 msgstr[2] "{} min"
 
-#: src/ui/preferences_dialog.rs:172
+#: src/ui/preferences_dialog.rs:173
 #, rust-format
 msgid "{} sec"
 msgid_plural "{} sec"
@@ -724,42 +789,24 @@ msgstr[0] "{} sek."
 msgstr[1] "{} sek."
 msgstr[2] "{} sek."
 
-#: src/ui/station_dialog.rs:205
+#: src/ui/station_dialog.rs:206
 #, rust-format
 msgid "{} kbit/s"
 msgstr "{} kb/s"
 
-#: src/ui/station_dialog.rs:307
+#: src/ui/station_dialog.rs:308
 msgid "Copied"
 msgstr "Skopiowano"
 
-#: src/ui/window.rs:231
-msgid "No Permission for Background Playback"
-msgstr "Brak uprawnień do odtwarzania w tle"
-
-#: src/ui/window.rs:233
-msgid "“Run in Background” must be allowed for this app in system settings."
-msgstr ""
-"Należy zezwolić na „Działanie w tle” dla tej aplikacji w ustawieniach "
-"systemowych."
-
-#: src/ui/window.rs:237
-msgid "Try Anyway"
-msgstr "Spróbuj mimo tego"
-
-#: src/ui/window.rs:238
-msgid "Disable Background Playback"
-msgstr "Wyłącz odtwarzanie w tle"
-
-#: src/utils.rs:50
+#: src/utils.rs:56
 #, rust-format
 msgid "{} hour"
 msgid_plural "{} hours"
 msgstr[0] "{} godzina"
-msgstr[1] "{} godzny"
+msgstr[1] "{} godziny"
 msgstr[2] "{} godzin"
 
-#: src/utils.rs:56
+#: src/utils.rs:62
 #, rust-format
 msgid "{} minute"
 msgid_plural "{} minutes"
@@ -767,10 +814,44 @@ msgstr[0] "{} minuta"
 msgstr[1] "{} minuty"
 msgstr[2] "{} minut"
 
-#: src/utils.rs:61
+#: src/utils.rs:67
 #, rust-format
 msgid "{} second"
 msgid_plural "{} seconds"
 msgstr[0] "{} sekunda"
 msgstr[1] "{} sekundy"
 msgstr[2] "{} sekund"
+
+#: src/utils.rs:77
+#, rust-format
+msgid "{hours} {mins} {secs}"
+msgstr "{hours} {mins} {secs}"
+
+#. Translators: Do NOT translate the content between '{' and '}', this is a variable name.
+#: src/utils.rs:85
+#, rust-format
+msgid "{mins} {secs}"
+msgstr "{mins} {secs}"
+
+#~ msgid "Shortwave"
+#~ msgstr "Shortwave"
+
+#~ msgid "_Open radio-browser.info <sup>↗</sup>"
+#~ msgstr "_Otwórz radio-browser.info <sup>↗</sup>"
+
+#~ msgid "_About Shortwave"
+#~ msgstr "_O aplikacji"
+
+#~ msgid "No Permission for Background Playback"
+#~ msgstr "Brak uprawnień do odtwarzania w tle"
+
+#~ msgid "“Run in Background” must be allowed for this app in system settings."
+#~ msgstr ""
+#~ "Należy zezwolić na „Działanie w tle” dla tej aplikacji w ustawieniach "
+#~ "systemowych."
+
+#~ msgid "Try Anyway"
+#~ msgstr "Spróbuj mimo tego"
+
+#~ msgid "Disable Background Playback"
+#~ msgstr "Wyłącz odtwarzanie w tle"
