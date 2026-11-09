@@ -51,7 +51,7 @@ gtk = { version = "0.11", package = "gtk4", features = ["gnome_47"] }
 shumate = { version = "0.8", package = "libshumate" }
 
 [target.'cfg(all(unix, not(target_os = "macos")))'.dependencies]
-ashpd = { version = "0.13", features = ["async-io"], default-features = false }
+ashpd = { version = "0.14", features = ["async-io"], default-features = false }
 mpris-server = "0.11"
 
 [target.'cfg(target_os = "windows")'.dependencies]
