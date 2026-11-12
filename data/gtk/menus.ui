@@ -20,7 +20,6 @@
         </item>
       </section>
     </submenu>
-    <!-- TODO: macOS doesn't add its native items to the edit menu once we set our own menubar, see https://gitlab.gnome.org/GNOME/gtk/-/work_items/8313 -->
     <submenu>
       <attribute name="label" translatable="yes">_Edit</attribute>
       <section>
