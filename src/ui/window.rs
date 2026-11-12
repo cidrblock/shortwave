@@ -128,7 +128,10 @@ mod imp {
                 win.enable_gadget_player(false);
             });
             klass.install_action("window.search", None, move |win, _, _| {
-                win.imp().navigation_view.push_by_tag("search");
+                let nav = &win.imp().navigation_view;
+                if nav.visible_page_tag() != Some("search".into()) {
+                    nav.push_by_tag("search");
+                }
             });
             klass.install_action("app.preferences", None, move |win, _, _| {
                 let is_visible = win
