@@ -16,14 +16,12 @@ RUST_BACKTRACE = "1"
 
 [target.unix.activation.env]
 GETTEXT_DIR = "$CONDA_PREFIX"
-MESON_PREFIX = "$CONDA_PREFIX"
 
 [target.win.activation.env]
 GETTEXT_DIR = "%CONDA_PREFIX%"
-MESON_PREFIX = "%CONDA_PREFIX%\\Library"
 
 [tasks]
-setup = { cmd = "meson setup build --prefix=$MESON_PREFIX -Dprofile=development --reconfigure", outputs = [
+setup = { cmd = "meson setup build --prefix=$CONDA_PREFIX{{ '/Library' if pixi.is_win }} -Dprofile=development --reconfigure", outputs = [
     "build/build.ninja",
 ] }
 build = { cmd = "ninja -C build", depends-on = ["setup"] }
