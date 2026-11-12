@@ -41,6 +41,7 @@ check = { cmd = "bash build-aux/checks.sh {{ '' if check == 'all' else check }}"
 [dependencies]
 font-ttf-adwaita = "*"
 glycin-gtk4 = "*"
+gst-libav = "*"
 gst-plugins-bad = "*"
 gst-plugins-base = "*"
 gst-plugins-good = "*"
