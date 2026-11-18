@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/Shortwave/issues\n"
-"POT-Creation-Date: 2026-01-12 20:45+0000\n"
-"PO-Revision-Date: 2026-01-24 17:08+0100\n"
+"POT-Creation-Date: 2026-10-25 13:06+0000\n"
+"PO-Revision-Date: 2026-11-14 00:34+0100\n"
 "Last-Translator: maite guix <maite.guix@me.com>\n"
 "Language-Team: \n"
 "Language: ca\n"
@@ -19,7 +19,6 @@ msgstr ""
 "X-Generator: Poedit 3.6\n"
 
 #: data/de.haeckerfelix.Shortwave.desktop.in.in:2
-#: data/de.haeckerfelix.Shortwave.metainfo.xml.in.in:5
 msgid "@NAME@"
 msgstr "@NAME@"
 
@@ -40,11 +39,11 @@ msgstr "Gradio;Ràdio;Ràdios;Emissores;Emissora;Retransmissió;retransmissions;
 
 #: data/de.haeckerfelix.Shortwave.metainfo.xml.in.in:12
 msgid ""
-"Shortwave is an internet radio player that provides access to a station database "
-"with over 50,000 stations."
+"@NAME@ is an internet radio player that provides access to a station database with "
+"over 50,000 stations."
 msgstr ""
-"El Shortwave és un reproductor de ràdio per Internet que proporciona accés a una "
-"base de dades amb més de 50.000 emissores."
+"El @NAME@ és un reproductor de ràdio per Internet que proporciona accés a una base "
+"de dades amb més de 50.000 emissores."
 
 #: data/de.haeckerfelix.Shortwave.metainfo.xml.in.in:15
 msgid "Features:"
@@ -83,6 +82,7 @@ msgstr "Integració a l'entorn d'escriptori GNOME"
 
 #. Branding
 #: data/de.haeckerfelix.Shortwave.metainfo.xml.in.in:28
+#: data/de.haeckerfelix.Shortwave.metainfo.xml.in.in:30
 msgid "Felix Häcker"
 msgstr "Felix Häcker"
 
@@ -94,29 +94,19 @@ msgstr "Afegeix una emissora local"
 msgid "Change Station Cover"
 msgstr "Canvia la caràtula de l'emissora"
 
-#: data/gtk/add_station_dialog.ui:95
-msgid ""
-"This station will only be added to your library. If you want it to be available to "
-"everyone, you should add it to the <a href=\"https://www.radio-browser.info/"
-"add\">public database</a>."
-msgstr ""
-"Aquesta emissora només s'afegirà a la vostra biblioteca. Si voleu que estigui "
-"disponible per a tothom, heu d'afegir-la a la <a href=\"https://www.radio-"
-"browser.info/add\">base de dades pública </a>."
-
-#: data/gtk/add_station_dialog.ui:107
+#: data/gtk/add_station_dialog.ui:106
 msgid "Name"
 msgstr "Nom"
 
-#: data/gtk/add_station_dialog.ui:115
+#: data/gtk/add_station_dialog.ui:114
 msgid "Stream URL"
 msgstr "Adreça URL de l'emissora"
 
-#: data/gtk/add_station_dialog.ui:123
+#: data/gtk/add_station_dialog.ui:122
 msgid "Add Station"
 msgstr "Afegeix una emissora"
 
-#: data/gtk/device_dialog.ui:7 data/gtk/player_view.ui:134
+#: data/gtk/device_dialog.ui:7 data/gtk/player_view.ui:135
 msgid "Connect Device"
 msgstr "Connecta un dispositiu"
 
@@ -140,107 +130,167 @@ msgstr "No s'ha trobat cap dispositiu compatible amb Google Cast"
 msgid "Disconnect From Device"
 msgstr "Desconnecta el dispositiu"
 
-#: data/gtk/library_page.ui:4
-msgid "Shortwave"
-msgstr "Shortwave"
-
-#: data/gtk/library_page.ui:15 data/gtk/search_page.ui:4
+#: data/gtk/library_page.ui:14 data/gtk/search_page.ui:4
 msgid "Browse Stations"
 msgstr "Cerca emissores"
 
-#: data/gtk/library_page.ui:23
+#: data/gtk/library_page.ui:22
 msgid "Main Menu"
 msgstr "Menú principal"
 
-#: data/gtk/library_page.ui:92
+#: data/gtk/library_page.ui:91
 msgid "_Add New Stations"
 msgstr "_Afegeix una emissora nova"
 
-#: data/gtk/library_page.ui:115
+#: data/gtk/library_page.ui:114
 msgid "_Sorting"
 msgstr "_Ordenació"
 
-#: data/gtk/library_page.ui:118
+#: data/gtk/library_page.ui:117
 msgid "_Name"
 msgstr "_Nom"
 
-#: data/gtk/library_page.ui:123
+#: data/gtk/library_page.ui:122
 msgid "_Language"
 msgstr "_Llengua"
 
-#: data/gtk/library_page.ui:128
+#: data/gtk/library_page.ui:127
 msgid "_Country"
 msgstr "_País"
 
-#: data/gtk/library_page.ui:133
+#: data/gtk/library_page.ui:132
 msgid "S_tate"
 msgstr "E_stat"
 
-#: data/gtk/library_page.ui:138
+#: data/gtk/library_page.ui:137
 msgid "_Bitrate"
 msgstr "_Velocitat de transmissió"
 
-#: data/gtk/library_page.ui:145
+#: data/gtk/library_page.ui:144
 msgid "_Ascending"
 msgstr "_Ascendent"
 
-#: data/gtk/library_page.ui:150
+#: data/gtk/library_page.ui:149
 msgid "_Descending"
 msgstr "_Descendent"
 
-#: data/gtk/library_page.ui:159
-msgid "_Open radio-browser.info <sup>↗</sup>"
-msgstr "_Obre radio-browser.info <sup>↗</sup>"
-
-#: data/gtk/library_page.ui:166
+#: data/gtk/library_page.ui:158
 msgid "_Preferences"
 msgstr "_Preferències"
 
-#: data/gtk/library_page.ui:170
+#: data/gtk/library_page.ui:162 data/gtk/menus.ui:96
 msgid "_Keyboard Shortcuts"
 msgstr "_Dreceres de teclat"
 
-#: data/gtk/library_page.ui:174
-msgid "_About Shortwave"
-msgstr "_Quant al Shortwave"
-
-#: data/gtk/library_page.ui:178
+#: data/gtk/library_page.ui:166
 msgid "_Quit"
 msgstr "_Surt"
 
-#: data/gtk/library_page.ui:186
+#: data/gtk/library_page.ui:174 data/gtk/menus.ui:14
 msgid "Add _Local Station"
 msgstr "Afegeix una emissora _local"
 
-#: data/gtk/player_gadget.ui:40 data/gtk/player_toolbar.ui:92
-#: data/gtk/player_view.ui:158 data/gtk/station_row.ui:86
+#: data/gtk/menus.ui:5
+msgid "_Library"
+msgstr "_Biblioteca"
+
+#: data/gtk/menus.ui:8
+msgid "_Search Stations"
+msgstr "_Cerca emissores"
+
+#: data/gtk/menus.ui:18
+msgid "Add _Public Station"
+msgstr "Afegeix una estació _pública"
+
+#: data/gtk/menus.ui:25
+msgid "_Edit"
+msgstr "_Edita"
+
+#: data/gtk/menus.ui:28
+msgid "Undo"
+msgstr "Desfés"
+
+#: data/gtk/menus.ui:32
+msgid "Redo"
+msgstr "Refés"
+
+#: data/gtk/menus.ui:38
+msgid "Cut"
+msgstr "Retalla"
+
+#: data/gtk/menus.ui:42 data/gtk/station_dialog.ui:231
+msgid "Copy"
+msgstr "Copia"
+
+#: data/gtk/menus.ui:46
+msgid "Paste"
+msgstr "Enganxa"
+
+#: data/gtk/menus.ui:50
+msgid "Delete"
+msgstr "Suprimeix"
+
+#: data/gtk/menus.ui:54
+msgid "Select All"
+msgstr "Selecciona-ho tot"
+
+#: data/gtk/menus.ui:60
+msgid "_Playback"
+msgstr "_Reproducció"
+
+#: data/gtk/menus.ui:63
+msgid "_Toggle Playback"
+msgstr "C_ommuta la reproducció"
+
+#: data/gtk/menus.ui:69
+msgid "Toggle _Mute"
+msgstr "_Silencia/deixa de silenciar"
+
+#: data/gtk/menus.ui:73
+msgid "_Increase Volume"
+msgstr "_Apuja el volum"
+
+#: data/gtk/menus.ui:77
+msgid "_Decrease Volume"
+msgstr "A_baixa el volum"
+
+#: data/gtk/menus.ui:83
+msgid "_Connect Device"
+msgstr "_Connecta un dispositiu"
+
+#: data/gtk/menus.ui:89
+msgid "_Window"
+msgstr "_Finestra"
+
+#: data/gtk/menus.ui:93
+msgid "_Help"
+msgstr "_Ajuda"
+
+#: data/gtk/player_gadget.ui:40 data/gtk/player_toolbar.ui:93
+#: data/gtk/player_view.ui:159 data/gtk/station_row.ui:86
 msgid "Play"
 msgstr "Reprodueix"
 
-#: data/gtk/player_gadget.ui:55 data/gtk/player_toolbar.ui:106
-#: data/gtk/player_view.ui:172
+#: data/gtk/player_gadget.ui:55 data/gtk/player_toolbar.ui:107
+#: data/gtk/player_view.ui:173
 msgid "Stop"
 msgstr "Atura"
 
-#: data/gtk/player_gadget.ui:71 data/gtk/player_toolbar.ui:121
-#: data/gtk/player_view.ui:187
+#: data/gtk/player_gadget.ui:71 data/gtk/player_toolbar.ui:122
+#: data/gtk/player_view.ui:188
 msgid "Buffering…"
 msgstr "S'està carregant la memòria intermèdia…"
 
-#: data/gtk/player_gadget.ui:118
-msgid "SHORTWAVE INTERNET RADIO"
-msgstr "RÀDIO PER INTERNET SHORTWAVE"
-
-#: data/gtk/player_gadget.ui:140 data/gtk/player_toolbar.ui:29
-#: data/gtk/player_view.ui:58 src/app.rs:254
+#: data/gtk/player_gadget.ui:138 data/gtk/player_toolbar.ui:29
+#: data/gtk/player_view.ui:58 src/app.rs:360
 msgid "No Playback"
 msgstr "Sense reproducció"
 
-#: data/gtk/player_gadget.ui:199
+#: data/gtk/player_gadget.ui:198
 msgid "Close"
 msgstr "Tanca"
 
-#: data/gtk/player_gadget.ui:210
+#: data/gtk/player_gadget.ui:209
 msgid "Restore Window"
 msgstr "Restaura la finestra"
 
@@ -248,19 +298,19 @@ msgstr "Restaura la finestra"
 msgid "Enable Gadget Mode"
 msgstr "Habilita el mode de giny"
 
-#: data/gtk/player_view.ui:217
+#: data/gtk/player_view.ui:218
 msgid "Show Station Details"
 msgstr "Mostra els detalls de l'emissora"
 
-#: data/gtk/player_view.ui:268
+#: data/gtk/player_view.ui:269
 msgid "No Tracks"
 msgstr "Sense cançons"
 
-#: data/gtk/player_view.ui:279
+#: data/gtk/player_view.ui:280
 msgid "Played tracks will appear here"
 msgstr "Les cançons reproduïdes apareixeran aquí"
 
-#: data/gtk/player_view.ui:313
+#: data/gtk/player_view.ui:314
 msgid "An error occurred"
 msgstr "S'ha produït un error"
 
@@ -370,39 +420,29 @@ msgstr "Emissores populars"
 msgid "Discover New Stations"
 msgstr "Descobreix emissores noves"
 
-#: data/gtk/search_page.ui:118
-msgid ""
-"The displayed information is provided by <a href=\"https://www.radio-browser.info/"
-"\">radio-browser.info</a>.\n"
-"Shortwave has no influence on the listed stations."
-msgstr ""
-"La informació mostrada és proporcionada per <a href=\"https://www.radio-"
-"browser.info/\">radio-browser.info</a>.\n"
-"El Shortwave no té influència en les estacions llistades."
-
-#: data/gtk/search_page.ui:184
+#: data/gtk/search_page.ui:182
 msgid "Loading…"
 msgstr "S'està carregant…"
 
-#: data/gtk/search_page.ui:199
+#: data/gtk/search_page.ui:197
 msgid "No Results"
 msgstr "Sense resultats"
 
-#: data/gtk/search_page.ui:200
+#: data/gtk/search_page.ui:198
 msgid ""
 "If the station you are looking for is missing, you can add it to the public "
 "database."
 msgstr "Si falta l'emissora que busqueu, podeu afegir-la a la base de dades pública."
 
-#: data/gtk/search_page.ui:204
+#: data/gtk/search_page.ui:202
 msgid "Add Missing Station"
 msgstr "Afegeix una emissora"
 
-#: data/gtk/search_page.ui:222
+#: data/gtk/search_page.ui:220
 msgid "Unable to Retrieve Station Data"
 msgstr "No s'han pogut recuperar les dades de l'emissora"
 
-#: data/gtk/search_page.ui:225
+#: data/gtk/search_page.ui:223
 msgid "Try Again"
 msgstr "Torna-ho a provar"
 
@@ -447,18 +487,18 @@ msgstr "Volum"
 
 #: data/gtk/shortcuts_dialog.ui:61
 msgctxt "shortcut window"
-msgid "Toggle mute"
-msgstr "Silencia/deixa de silenciar"
-
-#: data/gtk/shortcuts_dialog.ui:67
-msgctxt "shortcut window"
 msgid "Increase volume"
 msgstr "Apuja el volum"
 
-#: data/gtk/shortcuts_dialog.ui:73
+#: data/gtk/shortcuts_dialog.ui:67
 msgctxt "shortcut window"
 msgid "Decrease volume"
 msgstr "Abaixa el volum"
+
+#: data/gtk/shortcuts_dialog.ui:73
+msgctxt "shortcut window"
+msgid "Toggle mute"
+msgstr "Silencia/deixa de silenciar"
 
 #: data/gtk/station_dialog.ui:71
 msgid "_Play"
@@ -519,26 +559,22 @@ msgstr "País"
 msgid "State"
 msgstr "Estat"
 
-#: data/gtk/station_dialog.ui:216
+#: data/gtk/station_dialog.ui:200
 msgid "Audio"
 msgstr "Àudio"
 
-#: data/gtk/station_dialog.ui:219
+#: data/gtk/station_dialog.ui:203
 msgid "Bitrate"
 msgstr "Velocitat de transmissió"
 
-#: data/gtk/station_dialog.ui:230
+#: data/gtk/station_dialog.ui:214
 msgid "Codec"
 msgstr "Còdec"
 
 #. This is a noun/label for the station stream url
-#: data/gtk/station_dialog.ui:241
+#: data/gtk/station_dialog.ui:225
 msgid "Stream"
 msgstr "Emissió"
-
-#: data/gtk/station_dialog.ui:247
-msgid "Copy"
-msgstr "Copia"
 
 #: data/gtk/track_dialog.ui:76
 msgid "Edit"
@@ -549,7 +585,7 @@ msgid "The recorded track has been saved"
 msgstr "S'ha desat la cançó enregistrada"
 
 #: data/gtk/track_dialog.ui:139 data/gtk/track_dialog.ui:210 data/gtk/track_row.ui:10
-#: src/audio/player.rs:448
+#: src/app.rs:266
 msgid "Save Track"
 msgstr "Desa la cançó"
 
@@ -582,82 +618,78 @@ msgstr "S'ha desat"
 msgid "Toggle Mute"
 msgstr "Silencia/deixa de silenciar"
 
-#: src/app.rs:85
+#: src/app.rs:84
 msgid "Track no longer available"
 msgstr "La cançó ja no està disponible"
 
-#: src/app.rs:109 src/app.rs:132
+#: src/app.rs:108 src/app.rs:132
 msgid "This track is currently not being recorded"
 msgstr "Aquesta cançó no s'està enregistrant"
 
-#: src/app.rs:259
-msgid "Playing “{}”"
-msgstr "S'està reproduint «{}»"
+#: src/app.rs:276
+msgid "Don’t Record"
+msgstr "No enregistris"
 
-#: src/app.rs:354
+#: src/app.rs:303
 msgid "Active Playback"
 msgstr "Reproducció activa"
 
-#: src/audio/player.rs:458
-msgid "Don't Record"
-msgstr "No enregistris"
-
-#: src/audio/recording_state.rs:54 src/audio/recording_state.rs:56
+#: src/audio/recording_state.rs:53 src/audio/recording_state.rs:55
 msgid "Not Recorded"
 msgstr "No s'ha enregistrat"
 
-#: src/audio/recording_state.rs:55
+#: src/audio/recording_state.rs:54
 msgid "Ignored Track"
 msgstr "Cançó ignorada"
 
-#: src/audio/recording_state.rs:58
+#: src/audio/recording_state.rs:57
 msgid "Recording…"
 msgstr "S'està enregistrant…"
 
-#: src/audio/recording_state.rs:59 src/audio/recording_state.rs:60
+#: src/audio/recording_state.rs:58 src/audio/recording_state.rs:59
 msgid "Recorded"
 msgstr "S'ha enregistrat"
 
-#: src/audio/recording_state.rs:62
+#: src/audio/recording_state.rs:61
 msgid "Below Threshold"
 msgstr "Per sota del llindar"
 
-#: src/audio/recording_state.rs:63
+#: src/audio/recording_state.rs:62
 msgid "Cancelled"
 msgstr "S'ha cancel·lat"
 
-#: src/audio/recording_state.rs:69
+#: src/audio/recording_state.rs:68
 msgid "Recording is deactivated in preferences"
 msgstr "L'enregistrament està desactivat a les preferències"
 
-#: src/audio/recording_state.rs:71
+#: src/audio/recording_state.rs:70
 msgid "The track contains a word that is on the ignore list"
 msgstr "La cançó conté una paraula que està a la llista de paraules ignorades"
 
-#: src/audio/recording_state.rs:74
-msgid "The track wasn't played from the beginning, so it can't be fully recorded"
+#: src/audio/recording_state.rs:73
+msgid "The track wasn’t played from the beginning, so it can’t be fully recorded"
 msgstr ""
 "La cançó no s'ha reproduït des del principi, de manera que no es pot enregistrar "
 "per complet"
 
-#: src/audio/recording_state.rs:77
+#: src/audio/recording_state.rs:76
 msgid "The track will be recorded until a new track gets played"
 msgstr "La cançó s'enregistrarà fins que es reprodueixi una nova cançó"
 
-#: src/audio/recording_state.rs:79
+#: src/audio/recording_state.rs:78
 msgid "The track has been temporarily recorded"
 msgstr "La cançó s'ha enregistrat temporalment"
 
-#: src/audio/recording_state.rs:81
+#: src/audio/recording_state.rs:80
 msgid "The maximum recording duration has been reached"
 msgstr "S'ha arribat a la durada màxima de l'enregistrament"
 
-#: src/audio/recording_state.rs:84
+#: src/audio/recording_state.rs:83
 msgid "The track has been discarded as the duration was below the set threshold"
 msgstr ""
 "S'ha descartat la cançó perquè la durada estava per sota del llindar establert"
 
-#: src/audio/recording_state.rs:86
+#: src/audio/recording_state.rs:85
 msgid "Recording has been cancelled"
 msgstr "S'ha cancel·lat l'enregistrament"
 
@@ -669,92 +701,134 @@ msgstr "Dispositiu Google Cast"
 msgid "Unknown Model"
 msgstr "Model desconegut"
 
-#: src/ui/about_dialog.rs:45
+#: src/ui/about_dialog.rs:55
 msgid "translator-credits"
 msgstr ""
 "Ícar Nin Solana <icar.nin@pm.me>\n"
 "Maite Guix i Ribé <maite.guix@me.com>, 2022\n"
 "Victor Dargallo <victordargallo@disroot.org>, 2025"
 
-#: src/ui/about_dialog.rs:46
+#: src/ui/about_dialog.rs:56
 msgid "Donate"
 msgstr "Feu una donació"
 
-#: src/ui/add_station_dialog.rs:94
+#: src/ui/add_station_dialog.rs:92
+msgid ""
+"This station will only be added to your library. If you want it to be available to "
+"everyone, you should add it to the <a href=\"{}\">public database</a>."
+msgstr ""
+"Aquesta emissora només s'afegirà a la vostra biblioteca. Si voleu que estigui "
+"disponible per a tothom, heu d'afegir-la a la <a href=\"{}\">base de dades pública "
+"</a>."
+
+#: src/ui/add_station_dialog.rs:105
 msgid "Select Station Cover"
 msgstr "Selecciona la caràtula de l'emissora"
 
-#: src/ui/display_error.rs:50
+#: src/ui/display_error.rs:51
 msgid "Show Details"
 msgstr "Mostra els detalls"
 
-#: src/ui/pages/library_page.rs:111
+#: src/ui/pages/library_page.rs:114
 msgid "Welcome to {}"
 msgstr "Us donem la benvinguda al {}"
 
-#: src/ui/preferences_dialog.rs:139
+#: src/ui/pages/library_page.rs:121
+msgid "_About {}"
+msgstr "_Quant al {}"
+
+#: src/ui/pages/search_page.rs:107
+msgid ""
+"The displayed information is provided by {}.\n"
+"{} has no influence on the listed stations."
+msgstr ""
+"La informació mostrada és proporcionada per {}.\n"
+"El {} no té influència en les estacions llistades."
+
+#: src/ui/player/player_gadget.rs:68
+msgid "{} INTERNET RADIO"
+msgstr "RÀDIO PER INTERNET {}"
+
+#: src/ui/preferences_dialog.rs:140
 msgid "Select Save Directory"
 msgstr "Selecciona el directori de desament"
 
-#: src/ui/preferences_dialog.rs:140
+#: src/ui/preferences_dialog.rs:141
 msgid "_Select"
 msgstr "_Selecciona"
 
-#: src/ui/preferences_dialog.rs:163
+#: src/ui/preferences_dialog.rs:164
 msgid "{} min"
 msgid_plural "{} min"
 msgstr[0] "{} min"
 msgstr[1] "{} min"
 
-#: src/ui/preferences_dialog.rs:172
+#: src/ui/preferences_dialog.rs:173
 msgid "{} sec"
 msgid_plural "{} sec"
 msgstr[0] "{} s"
 msgstr[1] "{} s"
 
-#: src/ui/station_dialog.rs:207
+#: src/ui/station_dialog.rs:206
 msgid "{} kbit/s"
 msgstr "{} kbit/s"
 
-#: src/ui/station_dialog.rs:292
+#: src/ui/station_dialog.rs:308
 msgid "Copied"
 msgstr "S'ha copiat"
 
-#: src/ui/window.rs:226
-msgid "No Permission for Background Playback"
-msgstr "Sense permís per a la reproducció en segon pla"
-
-#: src/ui/window.rs:228
-msgid "“Run in Background” must be allowed for this app in system settings."
-msgstr ""
-"S'ha de permetre la «Reproducció en segon pla» per a aquesta aplicació als "
-"paràmetres del sistema."
-
-#: src/ui/window.rs:232
-msgid "Try Anyway"
-msgstr "Intenta-ho de totes maneres"
-
-#: src/ui/window.rs:233
-msgid "Disable Background Playback"
-msgstr "Desactiva la reproducció en segon pla"
-
-#: src/utils.rs:51
+#: src/utils.rs:56
 msgid "{} hour"
 msgid_plural "{} hours"
 msgstr[0] "{} hora"
 msgstr[1] "{} hores"
 
-#: src/utils.rs:57
+#: src/utils.rs:62
 msgid "{} minute"
 msgid_plural "{} minutes"
 msgstr[0] "{} minut"
 msgstr[1] "{} minuts"
 
-#: src/utils.rs:62
+#: src/utils.rs:67
 msgid "{} second"
 msgid_plural "{} seconds"
 msgstr[0] "{} segon"
 msgstr[1] "{} segons"
+
+#: src/utils.rs:77
+msgid "{hours} {mins} {secs}"
+msgstr "{hours} {mins} {secs}"
+
+#. Translators: Do NOT translate the content between '{' and '}', this is a variable name.
+#: src/utils.rs:85
+msgid "{mins} {secs}"
+msgstr "{mins} {secs}"
+
+#~ msgid "Shortwave"
+#~ msgstr "Shortwave"
+
+#~ msgid "_Open radio-browser.info <sup>↗</sup>"
+#~ msgstr "_Obre radio-browser.info <sup>↗</sup>"
+
+#~ msgid "_About Shortwave"
+#~ msgstr "_Quant al Shortwave"
+
+#~ msgid "Playing “{}”"
+#~ msgstr "S'està reproduint «{}»"
+
+#~ msgid "No Permission for Background Playback"
+#~ msgstr "Sense permís per a la reproducció en segon pla"
+
+#~ msgid "“Run in Background” must be allowed for this app in system settings."
+#~ msgstr ""
+#~ "S'ha de permetre la «Reproducció en segon pla» per a aquesta aplicació als "
+#~ "paràmetres del sistema."
+
+#~ msgid "Try Anyway"
+#~ msgstr "Intenta-ho de totes maneres"
+
+#~ msgid "Disable Background Playback"
+#~ msgstr "Desactiva la reproducció en segon pla"
 
 #~ msgid "Create new station"
 #~ msgstr "Crea una emissora nova"
@@ -768,9 +842,6 @@ msgstr[1] "{} segons"
 #~ msgstr ""
 #~ "Podeu decidir si voleu que la nova estació sigui visible per a tots els usuaris "
 #~ "del món o si voleu crear una estació local."
-
-#~ msgid "Create _Public Station"
-#~ msgstr "Crea una estació _pública"
 
 #~ msgid "Create _Local Station"
 #~ msgstr "Crea una estació _local"
