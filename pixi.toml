@@ -14,12 +14,6 @@ preview = ["pixi-build"]
 RUST_LOG = "shortwave=debug,cast_sender=debug"
 RUST_BACKTRACE = "1"
 
-[target.unix.activation.env]
-GETTEXT_DIR = "$CONDA_PREFIX"
-
-[target.win.activation.env]
-GETTEXT_DIR = "%CONDA_PREFIX%"
-
 [tasks]
 setup = { cmd = "meson setup build --prefix=$CONDA_PREFIX{{ '/Library' if pixi.is_win }} -Dprofile=development --reconfigure", outputs = [
     "build/build.ninja",

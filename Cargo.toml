@@ -19,7 +19,7 @@ diesel = { version = "2.3", features = ["sqlite", "r2d2"] }
 diesel_migrations = "2.3"
 formatx = "0.2"
 futures-util = "0.3"
-gettext-rs = { version = "0.8", features = ["gettext-system"] }
+gettext-rs = { git = "https://github.com/gettext-rs/gettext-rs.git", features = ["gettext-system"] }
 indexmap = "2.12"
 language-tags = "0.3"
 log = "0.4"

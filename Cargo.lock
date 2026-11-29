@@ -1199,18 +1199,17 @@ dependencies = [
 [[package]]
 name = "gettext-rs"
 version = "0.8.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9df5e3fa8c077b15fdfa8ce130e2bc73d663b8aaa6d51b71421b8659980b1d80"
+source = "git+https://github.com/gettext-rs/gettext-rs.git#1c426a74041d4655998d7dc8100ef77c0d8a9fba"
 dependencies = [
  "gettext-sys",
+ "libc",
  "locale_config",
 ]
 
 [[package]]
 name = "gettext-sys"
 version = "0.27.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4caa7e4460b196107cc1bb2629488e8b6dbb7f34f6683ea6753c4ac22f590785"
+source = "git+https://github.com/gettext-rs/gettext-rs.git#1c426a74041d4655998d7dc8100ef77c0d8a9fba"
 dependencies = [
  "cc",
  "temp-dir",

@@ -101,16 +101,8 @@ fn main() -> glib::ExitCode {
     bindtextdomain(*config::PKGNAME, &*config::LOCALEDIR).unwrap();
     bind_textdomain_codeset(*config::PKGNAME, "UTF-8").unwrap();
     textdomain(*config::PKGNAME).unwrap();
-
-    // TODO: Remove once gettext-rs#107 is fixed, and use LcAll for all platforms
-    // https://github.com/gettext-rs/gettext-rs/issues/107
-    #[cfg(not(any(windows, target_os = "macos")))]
     unsafe {
         setlocale(LocaleCategory::LcAll, "");
-    }
-    #[cfg(any(windows, target_os = "macos"))]
-    unsafe {
-        setlocale(LocaleCategory::LcCType, "");
     }
 
     // Load app resources
