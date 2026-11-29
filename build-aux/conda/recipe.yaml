@@ -24,7 +24,6 @@ build:
     interpreter: brush
     content:
       - |
-        export GETTEXT_DIR="${PREFIX}"
         cargo-bundle-licenses --format yaml --output THIRDPARTY.yml
 
         # Build
@@ -43,7 +42,7 @@ build:
         menu=${menu//@SUMMARY@/${{ summary }}}
         menu=${menu//@VERSION@/${{ version }}}
         printf '%s\n' "$menu" > "${PREFIX}/Menu/${PKG_NAME}_menu.json"
-      
+
       - if: osx
         then: |
           # Ad-hoc signing so macOS is able to identify the app by the app id
