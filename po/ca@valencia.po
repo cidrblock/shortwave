@@ -1,0 +1,849 @@
+# Catalan (Valencian) translation for shortwave.
+# Copyright (C) 2026 shortwave's COPYRIGHT HOLDER
+# This file is distributed under the same license as the shortwave package.
+# Xavi Ivars <xavi.ivars@gmail.com>, 2026.
+msgid ""
+msgstr ""
+"Project-Id-Version: shortwave main\n"
+"Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/Shortwave/issues\n"
+"POT-Creation-Date: 2026-11-29 09:42+0000\n"
+"PO-Revision-Date: 2026-12-06 17:16+0000\n"
+"Last-Translator: Xavi Ivars <xavi.ivars@gmail.com>\n"
+"Language-Team: Catalan (Valencian) <Catalan>\n"
+"Language: ca@valencia\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: Minairó 1.18.0\n"
+
+#: data/de.haeckerfelix.Shortwave.desktop.in.in:2
+msgid "@NAME@"
+msgstr "@NAME@"
+
+#: data/de.haeckerfelix.Shortwave.desktop.in.in:3
+msgid "Internet Radio Player"
+msgstr "Reproductor de ràdio per Internet"
+
+#. General
+#: data/de.haeckerfelix.Shortwave.desktop.in.in:4
+#: data/de.haeckerfelix.Shortwave.metainfo.xml.in.in:10
+msgid "Listen to internet radio"
+msgstr "Escolteu la ràdio per internet"
+
+#. Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
+#: data/de.haeckerfelix.Shortwave.desktop.in.in:13
+msgid "Gradio;Radio;Stream;Wave;"
+msgstr ""
+"Gradio;Ràdio;Ràdios;Emissores;Emissora;Retransmissió;retransmissions;directe;"
+
+#: data/de.haeckerfelix.Shortwave.metainfo.xml.in.in:12
+msgid ""
+"@NAME@ is an internet radio player that provides access to a station "
+"database with over 50,000 stations."
+msgstr ""
+"El @NAME@ és un reproductor de ràdio per Internet que proporciona accés a "
+"una base de dades amb més de 50.000 emissores."
+
+#: data/de.haeckerfelix.Shortwave.metainfo.xml.in.in:15
+msgid "Features:"
+msgstr "Característiques:"
+
+#: data/de.haeckerfelix.Shortwave.metainfo.xml.in.in:17
+#: data/de.haeckerfelix.Shortwave.metainfo.xml.in.in:64
+msgid "Create your own library where you can add your favorite stations"
+msgstr ""
+"Creeu la vostra pròpia biblioteca on podeu afegir les vostres emissores "
+"preferides"
+
+#: data/de.haeckerfelix.Shortwave.metainfo.xml.in.in:18
+#: data/de.haeckerfelix.Shortwave.metainfo.xml.in.in:68
+msgid "Easily search and discover new radio stations"
+msgstr "Cerqueu fàcilment i descobriu noves emissores de ràdio"
+
+#: data/de.haeckerfelix.Shortwave.metainfo.xml.in.in:19
+msgid ""
+"Automatic recognition of tracks, with the possibility to save them "
+"individually"
+msgstr ""
+"Reconeixement automàtic de cançons, amb la possibilitat de guardar-les "
+"individualment"
+
+#: data/de.haeckerfelix.Shortwave.metainfo.xml.in.in:20
+#: data/de.haeckerfelix.Shortwave.metainfo.xml.in.in:72
+msgid "Responsive application layout, compatible for small and large screens"
+msgstr ""
+"Disposició d'aplicació responsiva, compatible amb pantalles grans i petites"
+
+#: data/de.haeckerfelix.Shortwave.metainfo.xml.in.in:21
+msgid "Play audio on supported network devices (e.g. Google Chromecasts)"
+msgstr ""
+"Reproduïu àudio en dispositius de xarxa compatibles (p. ex. Google "
+"Chromecasts)"
+
+#: data/de.haeckerfelix.Shortwave.metainfo.xml.in.in:22
+msgid "Seamless integration into the GNOME desktop environment"
+msgstr "Integració a l'entorn d'escriptori GNOME"
+
+#. Branding
+#: data/de.haeckerfelix.Shortwave.metainfo.xml.in.in:28
+#: data/de.haeckerfelix.Shortwave.metainfo.xml.in.in:30
+msgid "Felix Häcker"
+msgstr "Felix Häcker"
+
+#: data/gtk/add_station_dialog.ui:14
+msgid "Add Local Station"
+msgstr "Afig una emissora local"
+
+#: data/gtk/add_station_dialog.ui:64
+msgid "Change Station Cover"
+msgstr "Canvia la caràtula de l'emissora"
+
+#: data/gtk/add_station_dialog.ui:106
+msgid "Name"
+msgstr "Nom"
+
+#: data/gtk/add_station_dialog.ui:114
+msgid "Stream URL"
+msgstr "Adreça URL de l'emissora"
+
+#: data/gtk/add_station_dialog.ui:122
+msgid "Add Station"
+msgstr "Afig una emissora"
+
+#: data/gtk/device_dialog.ui:7 data/gtk/player_view.ui:135
+msgid "Connect Device"
+msgstr "Connecta un dispositiu"
+
+#: data/gtk/device_dialog.ui:18
+msgid "Searching for Devices…"
+msgstr "S'estan cercant dispositius…"
+
+#: data/gtk/device_dialog.ui:25
+msgid "Search for Devices"
+msgstr "Cerca dispositius"
+
+#: data/gtk/device_dialog.ui:41
+msgid "No Devices Available"
+msgstr "No hi ha dispositius disponibles"
+
+#: data/gtk/device_dialog.ui:42
+msgid "No supported Google Cast device found"
+msgstr "No s'ha trobat cap dispositiu compatible amb Google Cast"
+
+#: data/gtk/device_indicator.ui:7
+msgid "Disconnect From Device"
+msgstr "Desconnecta el dispositiu"
+
+#: data/gtk/library_page.ui:14 data/gtk/search_page.ui:4
+msgid "Browse Stations"
+msgstr "Cerca emissores"
+
+#: data/gtk/library_page.ui:22
+msgid "Main Menu"
+msgstr "Menú principal"
+
+#: data/gtk/library_page.ui:91
+msgid "_Add New Stations"
+msgstr "_Afig una emissora nova"
+
+#: data/gtk/library_page.ui:114
+msgid "_Sorting"
+msgstr "_Ordenació"
+
+#: data/gtk/library_page.ui:117
+msgid "_Name"
+msgstr "_Nom"
+
+#: data/gtk/library_page.ui:122
+msgid "_Language"
+msgstr "_Llengua"
+
+#: data/gtk/library_page.ui:127
+msgid "_Country"
+msgstr "_País"
+
+#: data/gtk/library_page.ui:132
+msgid "S_tate"
+msgstr "E_stat"
+
+#: data/gtk/library_page.ui:137
+msgid "_Bitrate"
+msgstr "_Velocitat de transmissió"
+
+#: data/gtk/library_page.ui:144
+msgid "_Ascending"
+msgstr "_Ascendent"
+
+#: data/gtk/library_page.ui:149
+msgid "_Descending"
+msgstr "_Descendent"
+
+#: data/gtk/library_page.ui:158
+msgid "_Preferences"
+msgstr "_Preferències"
+
+#: data/gtk/library_page.ui:162 data/gtk/menus.ui:95
+msgid "_Keyboard Shortcuts"
+msgstr "_Dreceres de teclat"
+
+#: data/gtk/library_page.ui:166
+msgid "_Quit"
+msgstr "I_x"
+
+#: data/gtk/library_page.ui:174 data/gtk/menus.ui:14
+msgid "Add _Local Station"
+msgstr "Afig una emissora _local"
+
+#: data/gtk/menus.ui:5
+msgid "_Library"
+msgstr "_Biblioteca"
+
+#: data/gtk/menus.ui:8
+msgid "_Search Stations"
+msgstr "_Cerca emissores"
+
+#: data/gtk/menus.ui:18
+msgid "Add _Public Station"
+msgstr "Afig una estació _pública"
+
+#: data/gtk/menus.ui:24
+msgid "_Edit"
+msgstr "_Edita"
+
+#: data/gtk/menus.ui:27
+msgid "Undo"
+msgstr "Desfés"
+
+#: data/gtk/menus.ui:31
+msgid "Redo"
+msgstr "Refés"
+
+#: data/gtk/menus.ui:37
+msgid "Cut"
+msgstr "Retalla"
+
+#: data/gtk/menus.ui:41 data/gtk/station_dialog.ui:231
+msgid "Copy"
+msgstr "Copia"
+
+#: data/gtk/menus.ui:45
+msgid "Paste"
+msgstr "Enganxa"
+
+#: data/gtk/menus.ui:49
+msgid "Delete"
+msgstr "Suprimeix"
+
+#: data/gtk/menus.ui:53
+msgid "Select All"
+msgstr "Selecciona-ho tot"
+
+#: data/gtk/menus.ui:59
+msgid "_Playback"
+msgstr "_Reproducció"
+
+#: data/gtk/menus.ui:62
+msgid "_Toggle Playback"
+msgstr "C_ommuta la reproducció"
+
+#: data/gtk/menus.ui:68
+msgid "Toggle _Mute"
+msgstr "_Silencia/deixa de silenciar"
+
+#: data/gtk/menus.ui:72
+msgid "_Increase Volume"
+msgstr "_Apuja el volum"
+
+#: data/gtk/menus.ui:76
+msgid "_Decrease Volume"
+msgstr "A_baixa el volum"
+
+#: data/gtk/menus.ui:82
+msgid "_Connect Device"
+msgstr "_Connecta un dispositiu"
+
+#: data/gtk/menus.ui:88
+msgid "_Window"
+msgstr "_Finestra"
+
+#: data/gtk/menus.ui:92
+msgid "_Help"
+msgstr "_Ajuda"
+
+#: data/gtk/player_gadget.ui:40 data/gtk/player_toolbar.ui:93
+#: data/gtk/player_view.ui:159 data/gtk/station_row.ui:86
+msgid "Play"
+msgstr "Reprodueix"
+
+#: data/gtk/player_gadget.ui:55 data/gtk/player_toolbar.ui:107
+#: data/gtk/player_view.ui:173
+msgid "Stop"
+msgstr "Atura"
+
+#: data/gtk/player_gadget.ui:71 data/gtk/player_toolbar.ui:122
+#: data/gtk/player_view.ui:188
+msgid "Buffering…"
+msgstr "S'està carregant la memòria intermèdia…"
+
+#: data/gtk/player_gadget.ui:138 data/gtk/player_toolbar.ui:29
+#: data/gtk/player_view.ui:58 src/app.rs:360
+msgid "No Playback"
+msgstr "Sense reproducció"
+
+#: data/gtk/player_gadget.ui:198
+msgid "Close"
+msgstr "Tanca"
+
+#: data/gtk/player_gadget.ui:209
+msgid "Restore Window"
+msgstr "Restaura la finestra"
+
+#: data/gtk/player_view.ui:13
+msgid "Enable Gadget Mode"
+msgstr "Habilita el mode de giny"
+
+#: data/gtk/player_view.ui:218
+msgid "Show Station Details"
+msgstr "Mostra els detalls de l'emissora"
+
+#: data/gtk/player_view.ui:269
+msgid "No Tracks"
+msgstr "Sense cançons"
+
+#: data/gtk/player_view.ui:280
+msgid "Played tracks will appear here"
+msgstr "Les cançons reproduïdes apareixeran ací"
+
+#: data/gtk/player_view.ui:314
+msgid "An error occurred"
+msgstr "S'ha produït un error"
+
+#: data/gtk/preferences_dialog.ui:9 data/gtk/shortcuts_dialog.ui:6
+msgid "General"
+msgstr "General"
+
+#: data/gtk/preferences_dialog.ui:12 data/gtk/shortcuts_dialog.ui:47
+msgid "Playback"
+msgstr "Reproducció"
+
+#: data/gtk/preferences_dialog.ui:15
+msgid "_Background Playback"
+msgstr "_Reproducció en segon pla"
+
+#: data/gtk/preferences_dialog.ui:16
+msgid "Playback continues when window is closed"
+msgstr "La reproducció continua quan es tanca la finestra"
+
+#: data/gtk/preferences_dialog.ui:28
+msgid "_Notifications"
+msgstr "_Notificacions"
+
+#: data/gtk/preferences_dialog.ui:29
+msgid "Show desktop notifications when a new track gets played"
+msgstr "Mostra notificacions d'escriptori quan es reprodueix una nova cançó"
+
+#. Translators: This is a noun / preferences group title
+#: data/gtk/preferences_dialog.ui:43
+msgid "Recording"
+msgstr "Enregistrament"
+
+#: data/gtk/preferences_dialog.ui:44
+msgid ""
+"Tracks are automatically recognised based on the station stream metadata and "
+"can be saved."
+msgstr ""
+"Les cançons es reconeixen automàticament en funció de les metadades de "
+"l'emissora i es poden guardar."
+
+#: data/gtk/preferences_dialog.ui:47
+msgid "Track _Directory"
+msgstr "_Directori de cançons"
+
+#: data/gtk/preferences_dialog.ui:69
+msgid "Save _All Tracks"
+msgstr "Des_a totes les cançons"
+
+#: data/gtk/preferences_dialog.ui:70
+msgid "All recorded tracks are automatically saved in the track directory"
+msgstr ""
+"Totes les cançons enregistrades es guarden automàticament al directori de "
+"cançons"
+
+#: data/gtk/preferences_dialog.ui:84
+msgid "Decide for Each _Track"
+msgstr "D_ecideix per a cada cançó"
+
+#: data/gtk/preferences_dialog.ui:85
+msgid "Tracks are temporarily recorded and can be saved if desired"
+msgstr "Les cançons s'enregistren temporalment i es poden guardar si es desitja"
+
+#: data/gtk/preferences_dialog.ui:100
+msgid "Record N_othing"
+msgstr "N_o enregistris res"
+
+#: data/gtk/preferences_dialog.ui:101
+msgid "Stations are played without recording"
+msgstr "Les estacions es reprodueixen sense enregistrar"
+
+#: data/gtk/preferences_dialog.ui:120
+msgid "M_inimum Duration"
+msgstr "Durada m_ínima"
+
+#: data/gtk/preferences_dialog.ui:121
+msgid "Tracks shorter than the minimum duration will be ignored"
+msgstr "S'ignoraran les cançons més curtes que la durada mínima"
+
+#: data/gtk/preferences_dialog.ui:136
+msgid "M_aximum Duration"
+msgstr "Durada m_àxima"
+
+#: data/gtk/preferences_dialog.ui:137
+msgid "Recording ends when the maximum duration is reached"
+msgstr "L'enregistrament acaba quan s'arriba a la durada màxima"
+
+#: data/gtk/search_filter.ui:21
+msgid "Search"
+msgstr "Cerca"
+
+#: data/gtk/search_filter.ui:22
+msgid "Search stations"
+msgstr "Cerca emissores"
+
+#: data/gtk/search_filter.ui:32
+msgid "Search Filter"
+msgstr "Filtre de cerca"
+
+#: data/gtk/search_page.ui:55
+msgid "Discover over 50,000 public stations"
+msgstr "Descobriu més de 50.000 emissores públiques"
+
+#: data/gtk/search_page.ui:73
+msgid "Popular Stations"
+msgstr "Emissores populars"
+
+#: data/gtk/search_page.ui:95
+msgid "Discover New Stations"
+msgstr "Descobreix emissores noves"
+
+#: data/gtk/search_page.ui:182
+msgid "Loading…"
+msgstr "S'està carregant…"
+
+#: data/gtk/search_page.ui:197
+msgid "No Results"
+msgstr "Sense resultats"
+
+#: data/gtk/search_page.ui:198
+msgid ""
+"If the station you are looking for is missing, you can add it to the public "
+"database."
+msgstr ""
+"Si falta l'emissora que busqueu, podeu afegir-la a la base de dades pública."
+
+#: data/gtk/search_page.ui:202
+msgid "Add Missing Station"
+msgstr "Afig una emissora"
+
+#: data/gtk/search_page.ui:220
+msgid "Unable to Retrieve Station Data"
+msgstr "No s'han pogut recuperar les dades de l'emissora"
+
+#: data/gtk/search_page.ui:223
+msgid "Try Again"
+msgstr "Torna-ho a provar"
+
+#: data/gtk/shortcuts_dialog.ui:9
+msgctxt "shortcut window"
+msgid "Search stations"
+msgstr "Cerca emissores"
+
+#: data/gtk/shortcuts_dialog.ui:15
+msgctxt "shortcut window"
+msgid "Open shortcut window"
+msgstr "Obri la finestra de dreceres"
+
+#: data/gtk/shortcuts_dialog.ui:22
+msgctxt "shortcut window"
+msgid "Open application menu"
+msgstr "Obri el menú de l'aplicació"
+
+#: data/gtk/shortcuts_dialog.ui:27
+msgctxt "shortcut window"
+msgid "Open preferences"
+msgstr "Obri les preferències"
+
+#: data/gtk/shortcuts_dialog.ui:33
+msgctxt "shortcut window"
+msgid "Close the window"
+msgstr "Tanca la finestra"
+
+#: data/gtk/shortcuts_dialog.ui:39
+msgctxt "shortcut window"
+msgid "Quit the application"
+msgstr "Ix de l'aplicació"
+
+#: data/gtk/shortcuts_dialog.ui:50
+msgctxt "shortcut window"
+msgid "Toggle playback"
+msgstr "Commuta la reproducció"
+
+#: data/gtk/shortcuts_dialog.ui:58 data/gtk/volume_control.ui:21
+msgid "Volume"
+msgstr "Volum"
+
+#: data/gtk/shortcuts_dialog.ui:61
+msgctxt "shortcut window"
+msgid "Increase volume"
+msgstr "Apuja el volum"
+
+#: data/gtk/shortcuts_dialog.ui:67
+msgctxt "shortcut window"
+msgid "Decrease volume"
+msgstr "Abaixa el volum"
+
+#: data/gtk/shortcuts_dialog.ui:73
+msgctxt "shortcut window"
+msgid "Toggle mute"
+msgstr "Silencia/deixa de silenciar"
+
+#: data/gtk/station_dialog.ui:71
+msgid "_Play"
+msgstr "_Reprodueix"
+
+#: data/gtk/station_dialog.ui:82
+msgid "_Add to Library"
+msgstr "_Afig a la biblioteca"
+
+#: data/gtk/station_dialog.ui:94
+msgid "_Remove From Library"
+msgstr "_Suprimeix de la biblioteca"
+
+#: data/gtk/station_dialog.ui:111 data/gtk/station_row.ui:57
+msgid "Local Station"
+msgstr "Emissora local"
+
+#: data/gtk/station_dialog.ui:112
+msgid ""
+"This station exists only in your library, and is not part of the public "
+"database"
+msgstr ""
+"Aquesta emissora només existeix a la vostra biblioteca i no hi és a la base "
+"de dades pública"
+
+#: data/gtk/station_dialog.ui:126 data/gtk/station_row.ui:69
+msgid "Orphaned Station"
+msgstr "Emissora òrfena"
+
+#: data/gtk/station_dialog.ui:127
+msgid ""
+"The information could not be updated, probably this station was removed from "
+"the public database"
+msgstr ""
+"No s'ha pogut actualitzar la informació, probablement aquesta emissora s'ha "
+"suprimit de la base de dades pública"
+
+#: data/gtk/station_dialog.ui:138
+msgid "Information"
+msgstr "Informació"
+
+#: data/gtk/station_dialog.ui:142
+msgid "Language"
+msgstr "Llengua"
+
+#: data/gtk/station_dialog.ui:153
+msgid "Tags"
+msgstr "Etiquetes"
+
+#: data/gtk/station_dialog.ui:166
+msgid "Location"
+msgstr "Ubicació"
+
+#: data/gtk/station_dialog.ui:170
+msgid "Country"
+msgstr "País"
+
+#: data/gtk/station_dialog.ui:181
+msgid "State"
+msgstr "Estat"
+
+#: data/gtk/station_dialog.ui:200
+msgid "Audio"
+msgstr "Àudio"
+
+#: data/gtk/station_dialog.ui:203
+msgid "Bitrate"
+msgstr "Velocitat de transmissió"
+
+#: data/gtk/station_dialog.ui:214
+msgid "Codec"
+msgstr "Còdec"
+
+#. This is a noun/label for the station stream url
+#: data/gtk/station_dialog.ui:225
+msgid "Stream"
+msgstr "Emissió"
+
+#: data/gtk/track_dialog.ui:76
+msgid "Edit"
+msgstr "Edita"
+
+#: data/gtk/track_dialog.ui:123
+msgid "The recorded track has been saved"
+msgstr "S'ha guardat la cançó enregistrada"
+
+#: data/gtk/track_dialog.ui:139 data/gtk/track_dialog.ui:210
+#: data/gtk/track_row.ui:10 src/app.rs:266
+msgid "Save Track"
+msgstr "Guarda la cançó"
+
+#: data/gtk/track_dialog.ui:150
+msgid "Play Track"
+msgstr "Reprodueix la cançó"
+
+#: data/gtk/track_dialog.ui:161
+msgid "Cancel Recording"
+msgstr "Cancel·la l'enregistrament"
+
+#: data/gtk/track_dialog.ui:177
+msgid "Station"
+msgstr "Emissora"
+
+#: data/gtk/track_dialog.ui:211
+msgid "Save this track when recording is complete"
+msgstr "Guarda aquesta cançó quan s'haja completat l'enregistrament"
+
+#: data/gtk/track_dialog.ui:225
+msgid "Recording behaviour can be changed in <a href=\"\">preferences</a>"
+msgstr ""
+"El comportament d'enregistrament es pot canviar a les <a href=\"\">"
+"preferències</a>"
+
+#: data/gtk/track_row.ui:21
+msgid "Saved"
+msgstr "S'ha guardat"
+
+#: data/gtk/volume_control.ui:9
+msgid "Toggle Mute"
+msgstr "Silencia/deixa de silenciar"
+
+#: src/app.rs:84
+msgid "Track no longer available"
+msgstr "La cançó ja no està disponible"
+
+#: src/app.rs:108 src/app.rs:132
+msgid "This track is currently not being recorded"
+msgstr "Aquesta cançó no s'està enregistrant"
+
+#: src/app.rs:276
+msgid "Don’t Record"
+msgstr "No enregistris"
+
+#: src/app.rs:303
+msgid "Active Playback"
+msgstr "Reproducció activa"
+
+#: src/audio/recording_state.rs:53 src/audio/recording_state.rs:55
+msgid "Not Recorded"
+msgstr "No s'ha enregistrat"
+
+#: src/audio/recording_state.rs:54
+msgid "Ignored Track"
+msgstr "Cançó ignorada"
+
+#: src/audio/recording_state.rs:57
+msgid "Recording…"
+msgstr "S'està enregistrant…"
+
+#: src/audio/recording_state.rs:58 src/audio/recording_state.rs:59
+msgid "Recorded"
+msgstr "S'ha enregistrat"
+
+#: src/audio/recording_state.rs:61
+msgid "Below Threshold"
+msgstr "Per sota del llindar"
+
+#: src/audio/recording_state.rs:62
+msgid "Cancelled"
+msgstr "S'ha cancel·lat"
+
+#: src/audio/recording_state.rs:68
+msgid "Recording is deactivated in preferences"
+msgstr "L'enregistrament està desactivat a les preferències"
+
+#: src/audio/recording_state.rs:70
+msgid "The track contains a word that is on the ignore list"
+msgstr "La cançó conté una paraula que està a la llista de paraules ignorades"
+
+#: src/audio/recording_state.rs:73
+msgid ""
+"The track wasn’t played from the beginning, so it can’t be fully recorded"
+msgstr ""
+"La cançó no s'ha reproduït des del principi, de manera que no es pot "
+"enregistrar per complet"
+
+#: src/audio/recording_state.rs:76
+msgid "The track will be recorded until a new track gets played"
+msgstr "La cançó s'enregistrarà fins que es reproduïsca una nova cançó"
+
+#: src/audio/recording_state.rs:78
+msgid "The track has been temporarily recorded"
+msgstr "La cançó s'ha enregistrat temporalment"
+
+#: src/audio/recording_state.rs:80
+msgid "The maximum recording duration has been reached"
+msgstr "S'ha arribat a la durada màxima de l'enregistrament"
+
+#: src/audio/recording_state.rs:83
+msgid ""
+"The track has been discarded as the duration was below the set threshold"
+msgstr ""
+"S'ha descartat la cançó perquè la durada estava per sota del llindar establit"
+
+#: src/audio/recording_state.rs:85
+msgid "Recording has been cancelled"
+msgstr "S'ha cancel·lat l'enregistrament"
+
+#: src/device/device_discovery.rs:83
+msgid "Google Cast Device"
+msgstr "Dispositiu Google Cast"
+
+#: src/device/device_discovery.rs:86
+msgid "Unknown Model"
+msgstr "Model desconegut"
+
+#: src/ui/about_dialog.rs:55
+msgid "translator-credits"
+msgstr ""
+"Ícar Nin Solana <icar.nin@pm.me>\n"
+"Maite Guix i Ribé <maite.guix@me.com>, 2022\n"
+"Victor Dargallo <victordargallo@disroot.org>, 2025\n"
+"Xavi Ivars <xavi.ivars@gmail.com>, 2026"
+
+#: src/ui/about_dialog.rs:56
+msgid "Donate"
+msgstr "Feu una donació"
+
+#: src/ui/add_station_dialog.rs:92
+#, rust-format
+msgid ""
+"This station will only be added to your library. If you want it to be "
+"available to everyone, you should add it to the <a href=\"{}\">public "
+"database</a>."
+msgstr ""
+"Aquesta emissora només s'afegirà a la vostra biblioteca. Si voleu que estiga "
+"disponible per a tothom, heu d'afegir-la a la <a href=\"{}\">base de dades "
+"pública </a>."
+
+#: src/ui/add_station_dialog.rs:105
+msgid "Select Station Cover"
+msgstr "Selecciona la caràtula de l'emissora"
+
+#: src/ui/display_error.rs:51
+msgid "Show Details"
+msgstr "Mostra els detalls"
+
+#: src/ui/pages/library_page.rs:114
+#, rust-format
+msgid "Welcome to {}"
+msgstr "Vos donem la benvinguda al {}"
+
+#: src/ui/pages/library_page.rs:121
+#, rust-format
+msgid "_About {}"
+msgstr "_Quant al {}"
+
+#: src/ui/pages/search_page.rs:107
+#, rust-format
+msgid ""
+"The displayed information is provided by {}.\n"
+"{} has no influence on the listed stations."
+msgstr ""
+"La informació mostrada és proporcionada per {}.\n"
+"El {} no té influència en les estacions llistades."
+
+#: src/ui/player/player_gadget.rs:68
+#, rust-format
+msgid "{} INTERNET RADIO"
+msgstr "RÀDIO PER INTERNET {}"
+
+#: src/ui/preferences_dialog.rs:140
+msgid "Select Save Directory"
+msgstr "Selecciona el directori de desament"
+
+#: src/ui/preferences_dialog.rs:141
+msgid "_Select"
+msgstr "_Selecciona"
+
+#: src/ui/preferences_dialog.rs:164
+#, rust-format
+msgid "{} min"
+msgid_plural "{} min"
+msgstr[0] "{} min"
+msgstr[1] "{} min"
+
+#: src/ui/preferences_dialog.rs:173
+#, rust-format
+msgid "{} sec"
+msgid_plural "{} sec"
+msgstr[0] "{} s"
+msgstr[1] "{} s"
+
+#: src/ui/station_dialog.rs:206
+#, rust-format
+msgid "{} kbit/s"
+msgstr "{} kbit/s"
+
+#: src/ui/station_dialog.rs:308
+msgid "Copied"
+msgstr "S'ha copiat"
+
+#: src/ui/window.rs:244
+msgid "No Permission for Background Playback"
+msgstr "Sense permís per a la reproducció en segon pla"
+
+#: src/ui/window.rs:246
+msgid "“Run in Background” must be allowed for this app in system settings."
+msgstr ""
+"S'ha de permetre la «Reproducció en segon pla» per a aquesta aplicació als "
+"paràmetres del sistema."
+
+#: src/ui/window.rs:250
+msgid "Try Anyway"
+msgstr "Intenta-ho de totes maneres"
+
+#: src/ui/window.rs:253
+msgid "Disable Background Playback"
+msgstr "Desactiva la reproducció en segon pla"
+
+#: src/utils.rs:56
+#, rust-format
+msgid "{} hour"
+msgid_plural "{} hours"
+msgstr[0] "{} hora"
+msgstr[1] "{} hores"
+
+#: src/utils.rs:62
+#, rust-format
+msgid "{} minute"
+msgid_plural "{} minutes"
+msgstr[0] "{} minut"
+msgstr[1] "{} minuts"
+
+#: src/utils.rs:67
+#, rust-format
+msgid "{} second"
+msgid_plural "{} seconds"
+msgstr[0] "{} segon"
+msgstr[1] "{} segons"
+
+#: src/utils.rs:77
+#, rust-format
+msgid "{hours} {mins} {secs}"
+msgstr "{hours} {mins} {secs}"
+
+#. Translators: Do NOT translate the content between '{' and '}', this is a variable name.
+#: src/utils.rs:85
+#, rust-format
+msgid "{mins} {secs}"
+msgstr "{mins} {secs}"
