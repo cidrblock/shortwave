@@ -22,6 +22,7 @@ use gtk::glib;
 use gtk::prelude::*;
 use gtk::subclass::prelude::*;
 use indexmap::IndexMap;
+use url::Url;
 
 use super::models::StationEntry;
 use super::*;
@@ -176,6 +177,58 @@ impl SwLibrary {
         }
 
         self.update_library_status();
+    }
+
+    /// Import the stations of a station list, or refresh the stations which
+    /// were imported from it before.
+    ///
+    /// Stations are added as local stations. With `replace`, previously
+    /// imported stations of this list which are no longer part of it are
+    /// removed again. Stations which were added manually or which come from
+    /// radio-browser.info are never touched.
+    ///
+    /// Returns the number of stations of the list.
+    pub async fn update_from_station_list(
+        &self,
+        url: &Url,
+        replace: bool,
+    ) -> Result<usize, api::Error> {
+        let stations = api::fetch_station_list(url).await?;
+
+        // An empty or broken list must never wipe the library
+        if stations.is_empty() {
+            return Ok(0);
+        }
+
+        if replace {
+            let stale: Vec<SwStation> = queries::station_uuids_by_source(url.as_str())
+                .unwrap_or_default()
+                .iter()
+                .filter_map(|uuid| self.imp().model.station(uuid))
+                .collect();
+
+            self.remove_stations(stale);
+        }
+
+        let count = stations.len();
+        for station in stations {
+            if let Some(existing) = self.imp().model.station(&station.uuid()) {
+                // Refresh the metadata of a station that is already known
+                existing.set_metadata(station.metadata());
+
+                let entry = StationEntry::for_imported_station(&existing, url);
+                queries::update_station(entry).unwrap();
+            } else {
+                let entry = StationEntry::for_imported_station(&station, url);
+                queries::insert_station(entry).unwrap();
+
+                self.imp().model.add_station(station);
+            }
+        }
+
+        self.update_library_status();
+
+        Ok(count)
     }
 
     pub fn contains_station(&self, station: &SwStation) -> bool {

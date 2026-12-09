@@ -27,6 +27,39 @@ flatpak remote-add --if-not-exists gnome-nightly https://nightly.gnome.org/gnome
 flatpak install gnome-nightly de.haeckerfelix.Shortwave.Devel
 ```
 
+## Station Lists
+
+Stations can be imported from a JSON station list hosted online. Set the URL of
+the list in *Preferences → Station List* and press the refresh button; the
+stations are added to the library as local stations, together with their logos.
+Refreshing the list either merges it into the library, or replaces the stations
+which were previously imported from this list.
+
+The list is a single JSON document with a `streams` array:
+
+```json
+{
+  "streams": [
+    {
+      "name": "Example Radio",
+      "url": "https://example.org/stream.mp3",
+      "logo": "example.png"
+    },
+    {
+      "name": "Another Station",
+      "url": "https://example.net/stream.ogg",
+      "logo": "https://cdn.example.net/another.png"
+    }
+  ],
+  "images": ["./images/1.jpg"]
+}
+```
+
+`name` and `url` are required, entries without a name or with an invalid stream
+URL are skipped. `logo` is optional and is resolved relative to the URL of the
+list itself, unless it is an absolute `http(s)` URL. Additional keys per
+station, and top-level keys such as `images`, are ignored.
+
 ## FAQ
 - **Why is it called 'Shortwave'?**
 

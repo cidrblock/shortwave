@@ -15,6 +15,8 @@
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 use super::schema::*;
+use url::Url;
+
 use crate::api::SwStation;
 
 /// Representation of a station within the database.
@@ -33,6 +35,10 @@ pub struct StationEntry {
 
     /// Binary blob containing an optional local station cover.
     pub favicon: Option<Vec<u8>>,
+
+    /// Source URL of the station list this station was imported from.
+    /// `None` for manually added and for radio-browser.info stations.
+    pub source: Option<String>,
 }
 
 impl StationEntry {
@@ -47,6 +53,14 @@ impl StationEntry {
             is_local: station.is_local(),
             data: Some(serde_json::to_string(&metadata).unwrap()),
             favicon,
+            source: None,
         }
+    }
+
+    /// Create a station entry for a station imported from a station list.
+    pub fn for_imported_station(station: &SwStation, source: &Url) -> Self {
+        let mut entry = Self::for_station(station);
+        entry.source = Some(source.to_string());
+        entry
     }
 }
