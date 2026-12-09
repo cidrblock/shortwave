@@ -35,6 +35,9 @@ mod imp {
         #[template_child]
         notifications_switch: TemplateChild<gtk::Switch>,
 
+        #[template_child]
+        gadget_player_style_row: TemplateChild<adw::ComboRow>,
+
         // Recording
         #[template_child]
         recording_track_directory_row: TemplateChild<adw::ActionRow>,
@@ -74,6 +77,22 @@ mod imp {
                 &*self.notifications_switch,
                 "active",
             );
+
+            self.gadget_player_style_row.set_selected(
+                if settings_manager::string(Key::GadgetPlayerStyle) == "modern" {
+                    1
+                } else {
+                    0
+                },
+            );
+            self.gadget_player_style_row.connect_selected_notify(|row| {
+                let style = if row.selected() == 1 {
+                    "modern"
+                } else {
+                    "classic"
+                };
+                settings_manager::set_string(Key::GadgetPlayerStyle, style.to_string());
+            });
 
             // Recording
             let recording_mode_action = settings_manager::create_action(Key::RecordingMode);

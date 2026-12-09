@@ -62,6 +62,97 @@ cover {
   min-height: 34px;
 }
 
+/* Gadget player, "modern" style. Selected via Preferences; the classic
+   wood/metal styling above stays untouched. */
+.gadget-modern {
+  background: #d8d8d8;
+}
+
+.gadget-modern-speaker {
+  background: white
+    url('resource://de/haeckerfelix/Shortwave/assets/images/speaker.svg') center
+    no-repeat;
+}
+
+.gadget-modern-speaker:dir(rtl) {
+  transform: scaleX(-1);
+}
+
+.gadget-modern-display {
+  background: #c3e2f3;
+  background-image: linear-gradient(-15deg, #c3e2f3 50%, color-mix(in srgb, white 20%, transparent) 50%);
+  border: none;
+  border-radius: 8px;
+  color: #344a70;
+  box-shadow:
+    inset 0 2px 4px 0 #4c7e9d,
+    0 1px 0 color-mix(in srgb, white 40%, transparent);
+}
+
+.gadget-modern-display scrollbar {
+  opacity: 0;
+  min-width: 0;
+  min-height: 0;
+}
+
+.gadget-modern-title {
+  font-weight: bold;
+}
+
+.gadget-modern-divider {
+  border-top: 1px solid;
+  margin-top: 3px;
+}
+
+.gadget-modern-button,
+.gadget-modern-volume-button>button {
+  background: transparent;
+  color: black;
+  border: none;
+}
+
+.gadget-modern-button.circular {
+  background: white;
+  color: black;
+}
+
+.gadget-modern-volume-button>button {
+  border-radius: 100%;
+  padding: 0;
+  min-width: 34px;
+  min-height: 34px;
+}
+
+@media (prefers-color-scheme: dark) {
+  .gadget-modern {
+    background: #63452c;
+  }
+
+  .gadget-modern-speaker {
+    background-color: #f1c445;
+  }
+
+  .gadget-modern-display {
+    background: #fdedcb;
+    background-image: linear-gradient(-15deg, color-mix(in srgb, black 5%, transparent) 50%, color-mix(in srgb, white 10%, transparent) 50%);
+    box-shadow:
+      inset 0 2px 4px 0 color-mix(in srgb, black 60%, transparent),
+      inset 0 -1px 10px white;
+    color: #63452c;
+    text-shadow: -1px -1px 2px white;
+  }
+
+  .gadget-modern-button,
+  .gadget-modern-volume-button>button {
+    color: #f1c445;
+  }
+
+  .gadget-modern-button.circular {
+    background: #f1c445;
+    color: black;
+  }
+}
+
 .map-pin {
   color: black;
 }

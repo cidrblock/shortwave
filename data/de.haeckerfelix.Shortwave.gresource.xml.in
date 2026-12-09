@@ -43,6 +43,7 @@
   </gresource>
   <gresource prefix="@PATH_ID@/assets/">
     <file compressed="true">images/metal.png</file>
+    <file compressed="true">images/speaker.svg</file>
     <file compressed="true">images/wood.png</file>
   </gresource>
 </gresources>

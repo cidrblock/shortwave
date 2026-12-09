@@ -36,6 +36,21 @@
                 </child>
               </object>
             </child>
+            <child>
+              <object class="AdwComboRow" id="gadget_player_style_row">
+                <property name="title" translatable="yes" comments="Translators: Refers to the mini player window">Mini Player _Style</property>
+                <property name="use_underline">True</property>
+                <property name="subtitle" translatable="yes">Applies to the mini player window</property>
+                <property name="model">
+                  <object class="GtkStringList">
+                    <items>
+                      <item translatable="yes">Classic</item>
+                      <item translatable="yes">Modern</item>
+                    </items>
+                  </object>
+                </property>
+              </object>
+            </child>
           </object>
         </child>
         <child>
