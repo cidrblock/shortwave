@@ -30,6 +30,7 @@ src/api/http.rs
 src/api/mod.rs
 src/api/station.rs
 src/api/station_cover.rs
+src/api/station_list.rs
 src/api/station_metadata.rs
 src/api/station_model.rs
 src/api/station_request.rs

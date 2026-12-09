@@ -47,6 +47,15 @@ pub fn update_station(entry: StationEntry) -> Result<(), diesel::result::Error> 
     Ok(())
 }
 
+/// UUIDs of all stations that were imported from the given station list.
+pub fn station_uuids_by_source(source_url: &str) -> Result<Vec<String>, diesel::result::Error> {
+    let mut con = connect_db!();
+    library::table
+        .filter(library::source.eq(source_url))
+        .select(library::uuid)
+        .load::<String>(&mut con)
+}
+
 pub fn delete_station(uuid: &str) -> Result<(), diesel::result::Error> {
     let mut con = connect_db!();
     diesel::delete(library::table.filter(library::uuid.eq(uuid))).execute(&mut *con)?;

@@ -20,6 +20,7 @@ table! {
         is_local -> Bool,
         data -> Nullable<Text>,
         favicon -> Nullable<Binary>,
+        source -> Nullable<Text>,
     }
 }
 

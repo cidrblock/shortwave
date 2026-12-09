@@ -40,6 +40,48 @@
         </child>
         <child>
           <object class="AdwPreferencesGroup">
+            <property name="title" translatable="yes">Station List</property>
+            <property name="description" translatable="yes">Stations and their icons can be imported from a JSON station list hosted online.</property>
+            <child>
+              <object class="AdwEntryRow" id="station_list_url_row">
+                <property name="title" translatable="yes">Station List URL</property>
+                <child type="suffix">
+                  <object class="GtkButton" id="station_list_refresh_button">
+                    <property name="icon_name">view-refresh-symbolic</property>
+                    <property name="valign">center</property>
+                    <property name="tooltip_text" translatable="yes">Import Stations</property>
+                    <style>
+                      <class name="flat"/>
+                    </style>
+                  </object>
+                </child>
+              </object>
+            </child>
+            <child>
+              <object class="AdwComboRow" id="station_list_mode_row">
+                <property name="title" translatable="yes">Refresh _Mode</property>
+                <property name="use_underline">True</property>
+                <property name="subtitle" translatable="yes">Replacing also removes imported stations which are no longer part of the list</property>
+                <property name="model">
+                  <object class="GtkStringList">
+                    <items>
+                      <item translatable="yes">Merge</item>
+                      <item translatable="yes">Replace</item>
+                    </items>
+                  </object>
+                </property>
+              </object>
+            </child>
+            <child>
+              <object class="AdwActionRow" id="station_list_status_row">
+                <property name="visible">False</property>
+                <property name="title_selectable">True</property>
+              </object>
+            </child>
+          </object>
+        </child>
+        <child>
+          <object class="AdwPreferencesGroup">
             <property name="title" translatable="yes" comments="Translators: This is a noun / preferences group title">Recording</property>
             <property name="description" translatable="yes">Tracks are automatically recognised based on the station stream metadata and can be saved.</property>
             <child>

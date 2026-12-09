@@ -10,6 +10,9 @@
     <key name="library-sorting-type" type="s">
       <default>"ascending"</default>
     </key>
+    <key name="station-list-url" type="s">
+      <default>""</default>
+    </key>
     <key name="playback-last-station" type="s">
       <default>""</default>
     </key>

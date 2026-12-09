@@ -23,6 +23,7 @@ pub enum Key {
     // Library
     LibrarySorting,
     LibrarySortingType,
+    StationListUrl,
 
     // Playback
     PlaybackLastStation,

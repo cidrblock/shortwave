@@ -20,7 +20,9 @@ use formatx::formatx;
 use gettextrs::{gettext, ngettext};
 use glib::{clone, subclass};
 use gtk::{CompositeTemplate, gio, glib};
+use url::Url;
 
+use crate::app::SwApplication;
 use crate::settings::{Key, settings_manager};
 
 mod imp {
@@ -42,6 +44,16 @@ mod imp {
         recording_maximum_duration_row: TemplateChild<adw::SpinRow>,
         #[template_child]
         recording_minimum_duration_row: TemplateChild<adw::SpinRow>,
+
+        // Station List
+        #[template_child]
+        station_list_url_row: TemplateChild<adw::EntryRow>,
+        #[template_child]
+        station_list_refresh_button: TemplateChild<gtk::Button>,
+        #[template_child]
+        station_list_mode_row: TemplateChild<adw::ComboRow>,
+        #[template_child]
+        station_list_status_row: TemplateChild<adw::ActionRow>,
     }
 
     #[glib::object_subclass]
@@ -117,6 +129,29 @@ mod imp {
                 &*self.recording_minimum_duration_row,
                 "value",
             );
+
+            // Station List
+            settings_manager::bind_property(
+                Key::StationListUrl,
+                &*self.station_list_url_row,
+                "text",
+            );
+
+            self.station_list_refresh_button.connect_clicked(clone!(
+                #[weak(rename_to = imp)]
+                self,
+                move |_| {
+                    imp.import_stations();
+                }
+            ));
+
+            self.station_list_url_row.connect_apply(clone!(
+                #[weak(rename_to = imp)]
+                self,
+                move |_| {
+                    imp.import_stations();
+                }
+            ));
         }
     }
 
@@ -128,6 +163,62 @@ mod imp {
 
     #[gtk::template_callbacks]
     impl SwPreferencesDialog {
+        fn set_station_list_status(&self, message: &str, is_error: bool) {
+            if is_error {
+                self.station_list_status_row.add_css_class("error");
+            } else {
+                self.station_list_status_row.remove_css_class("error");
+            }
+
+            self.station_list_status_row.set_title(message);
+            self.station_list_status_row.set_visible(true);
+        }
+
+        fn import_stations(&self) {
+            let url = match Url::parse(self.station_list_url_row.text().trim()) {
+                Ok(url) if matches!(url.scheme(), "http" | "https") => url,
+                _ => {
+                    self.set_station_list_status(&gettext("Invalid station list URL"), true);
+                    return;
+                }
+            };
+
+            let replace = self.station_list_mode_row.selected() == 1;
+
+            self.station_list_refresh_button.set_sensitive(false);
+            self.set_station_list_status(&gettext("Importing Stations…"), false);
+
+            glib::spawn_future_local(clone!(
+                #[weak(rename_to = imp)]
+                self,
+                async move {
+                    let result = SwApplication::default()
+                        .library()
+                        .update_from_station_list(&url, replace)
+                        .await;
+
+                    match result {
+                        Ok(count) => {
+                            let count = u32::try_from(count).unwrap_or(u32::MAX);
+                            let message = formatx!(
+                                ngettext("Imported {} station", "Imported {} stations", count),
+                                count
+                            )
+                            .unwrap_or_default();
+                            imp.set_station_list_status(&message, false);
+                        }
+                        Err(err) => {
+                            let message = formatx!(gettext("Unable to import stations: {}"), err)
+                                .unwrap_or_default();
+                            imp.set_station_list_status(&message, true);
+                        }
+                    }
+
+                    imp.station_list_refresh_button.set_sensitive(true);
+                }
+            ));
+        }
+
         pub fn select_recording_save_directory(&self) {
             let parent = self
                 .obj()
