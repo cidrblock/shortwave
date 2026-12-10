@@ -100,6 +100,15 @@ mod imp {
                     .build();
             }
 
+            // The modern style uses a GtkVolumeButton, whose level is "value".
+            // Unbound, it sat at 0 and always showed the muted icon.
+            self.obj()
+                .player()
+                .bind_property("volume", &*self.modern_volume_button, "value")
+                .sync_create()
+                .bidirectional()
+                .build();
+
             self.apply_style();
             settings_manager::settings().connect_changed(
                 Some(&Key::GadgetPlayerStyle.to_string()),
