@@ -75,9 +75,11 @@ cover {
   background: #d8d8d8;
 }
 
-/* The speaker face: 210px wide, holding the dots artwork centred in it. */
+/* The speaker face: 210x108, holding the dots artwork centred in it. */
 .gadget-modern-speaker {
   min-width: 210px;
+  /* MR !465's speaker face is 210x108, which sets the gadget's height. */
+  min-height: 108px;
   background: white url('resource://de/haeckerfelix/Shortwave/assets/images/speaker.svg') center no-repeat;
 }
 
