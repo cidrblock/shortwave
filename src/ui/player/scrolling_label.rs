@@ -40,6 +40,7 @@
 
 use std::cell::RefCell;
 
+use glib::{Properties, subclass};
 use gtk::prelude::*;
 use gtk::subclass::prelude::*;
 use gtk::{gdk, glib, graphene, gsk};
@@ -93,10 +94,16 @@ impl ScrollState {
 mod imp {
     use super::*;
 
-    #[derive(Default)]
+    #[derive(Default, Properties)]
+    #[properties(wrapper_type = super::ScrollingLabel)]
     pub struct ScrollingLabel {
         pub label: RefCell<Option<gtk::Label>>,
         pub(super) state: RefCell<ScrollState>,
+
+        /// The text to show. A property, rather than only a setter, so a .ui
+        /// template can bind it to the player the way the classic page does.
+        #[property(get, set = Self::set_text)]
+        text: RefCell<String>,
     }
 
     #[glib::object_subclass]
@@ -109,6 +116,7 @@ mod imp {
         type Interfaces = (gtk::Buildable,);
     }
 
+    #[glib::derived_properties]
     impl ObjectImpl for ScrollingLabel {
         fn constructed(&self) {
             self.parent_constructed();
@@ -191,13 +199,22 @@ mod imp {
 
     impl AccessibleImpl for ScrollingLabel {}
 
+    impl ScrollingLabel {
+        fn set_text(&self, text: &str) {
+            if let Some(label) = self.label.borrow().as_ref() {
+                label.set_label(text);
+            }
+            self.text.replace(text.to_string());
+            self.obj().queue_resize();
+        }
+    }
+
     impl BuildableImpl for ScrollingLabel {
         fn add_child(&self, _builder: &gtk::Builder, child: &glib::Object, type_: Option<&str>) {
             if type_.is_some() {
                 warn!("ScrollingLabel does not support named children");
                 return;
             }
-
             let Some(label) = child.downcast_ref::<gtk::Label>() else {
                 warn!("ScrollingLabel only takes a GtkLabel child");
                 return;
@@ -205,6 +222,12 @@ mod imp {
             if self.label.borrow().is_some() {
                 warn!("ScrollingLabel only takes a single child");
                 return;
+            }
+
+            // Text given as a property before the child was parsed would
+            // otherwise never reach the label.
+            if !self.text.borrow().is_empty() {
+                label.set_label(&self.text.borrow());
             }
 
             label.set_parent(&*self.obj());
