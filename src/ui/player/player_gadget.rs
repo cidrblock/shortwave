@@ -14,7 +14,7 @@
 // You should have received a copy of the GNU General Public License
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-use std::cell::Cell;
+use std::cell::{Cell, OnceCell};
 use std::marker::PhantomData;
 
 use adw::prelude::*;
@@ -22,7 +22,7 @@ use adw::subclass::prelude::*;
 use formatx::formatx;
 use gettextrs::gettext;
 use glib::{Properties, subclass};
-use gtk::{CompositeTemplate, glib};
+use gtk::{CompositeTemplate, gio, glib};
 
 use crate::app::SwApplication;
 use crate::audio::SwPlayer;
@@ -59,6 +59,9 @@ mod imp {
 
         /// The window's own size request, put back when the gadget is hidden.
         window_request: Cell<Option<(i32, i32)>>,
+        /// Kept alive so its "changed" handler survives; a temporary
+        /// settings object is dropped at once and never delivers the signal.
+        settings: OnceCell<gio::Settings>,
     }
 
     #[glib::object_subclass]
@@ -112,7 +115,8 @@ mod imp {
                 .build();
 
             self.apply_style();
-            settings_manager::settings().connect_changed(
+            let settings = settings_manager::settings();
+            settings.connect_changed(
                 Some(&Key::GadgetPlayerStyle.to_string()),
                 glib::clone!(
                     #[weak(rename_to = imp)]
@@ -122,6 +126,7 @@ mod imp {
                     }
                 ),
             );
+            self.settings.set(settings).unwrap();
         }
     }
 
