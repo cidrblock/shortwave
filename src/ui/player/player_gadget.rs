@@ -14,6 +14,7 @@
 // You should have received a copy of the GNU General Public License
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
+use std::cell::Cell;
 use std::marker::PhantomData;
 
 use adw::prelude::*;
@@ -45,8 +46,6 @@ mod imp {
         #[template_child]
         modern_speaker: TemplateChild<gtk::Box>,
         #[template_child]
-        modern_playback_button_stack: TemplateChild<gtk::Stack>,
-        #[template_child]
         modern_volume_button: TemplateChild<gtk::VolumeButton>,
         #[template_child]
         modern_window_controls: TemplateChild<gtk::Box>,
@@ -57,6 +56,9 @@ mod imp {
 
         #[property(get=Self::player)]
         pub player: PhantomData<SwPlayer>,
+
+        /// The window's own size request, put back when the gadget is hidden.
+        window_request: Cell<Option<(i32, i32)>>,
     }
 
     #[glib::object_subclass]
@@ -100,6 +102,15 @@ mod imp {
                     .build();
             }
 
+            // The modern style uses a GtkVolumeButton, whose level is "value".
+            // Unbound, it sat at 0 and always showed the muted icon.
+            self.obj()
+                .player()
+                .bind_property("volume", &*self.modern_volume_button, "value")
+                .sync_create()
+                .bidirectional()
+                .build();
+
             self.apply_style();
             settings_manager::settings().connect_changed(
                 Some(&Key::GadgetPlayerStyle.to_string()),
@@ -123,21 +134,31 @@ mod imp {
             // raises the floor on its own, instead of a constant going stale.
             let modern = self.gadget_style_stack.visible_child_name().as_deref() == Some("modern");
             if orientation == gtk::Orientation::Horizontal && modern {
-                let width = |w: &gtk::Widget| w.measure(gtk::Orientation::Horizontal, -1).1;
-                // The display may shrink to nothing. The content column is
-                // pulled over the speaker face by a negative CSS margin, so
-                // that much of the face is not extra width. Reading the margin
-                // from the widget keeps this in step with the stylesheet.
-                let overlap = -self.modern_content.margin_start();
+                let width = |w: &gtk::Widget| w.measure(gtk::Orientation::Horizontal, -1).0;
+                // The display may shrink to nothing, so the content column's
+                // minimum is its row of transport buttons, with that row's
+                // spacing and margins and the column's negative CSS margin
+                // over the speaker face already applied by GTK. Adding a
+                // button to the row raises this on its own.
                 let floor = width(self.modern_speaker.upcast_ref())
-                    + width(self.modern_playback_button_stack.upcast_ref())
-                    + width(self.modern_volume_button.upcast_ref())
-                    + width(self.modern_window_controls.upcast_ref())
-                    - overlap;
+                    + width(self.modern_content.upcast_ref())
+                    + width(self.modern_window_controls.upcast_ref());
                 let floor = floor.max(0);
                 return (min.max(floor), nat.max(floor), min_b, nat_b);
             }
             (min, nat, min_b, nat_b)
+        }
+
+        fn map(&self) {
+            self.parent_map();
+            self.queue_window_minimum();
+        }
+
+        fn unmap(&self) {
+            self.parent_unmap();
+            if let (Some(window), Some((w, h))) = (self.window(), self.window_request.take()) {
+                window.set_size_request(w, h);
+            }
         }
     }
 
@@ -152,6 +173,45 @@ mod imp {
                 "classic"
             };
             self.gadget_style_stack.set_visible_child_name(page);
+            self.queue_window_minimum();
+        }
+
+        fn window(&self) -> Option<gtk::Window> {
+            self.obj().root().and_downcast::<gtk::Window>()
+        }
+
+        /// The main window uses breakpoints, so its minimum size is only its
+        /// size request (360×100) and the gadget would be clipped below its own
+        /// minimum. While the gadget is shown, raise the window's request to the
+        /// gadget's measured minimum, so the window can't be made smaller than
+        /// all of its buttons need; the window's own request comes back when
+        /// the gadget is hidden. Deferred to idle, because the gadget is mapped
+        /// from a breakpoint during a size allocation.
+        fn queue_window_minimum(&self) {
+            glib::idle_add_local_once(glib::clone!(
+                #[weak(rename_to = imp)]
+                self,
+                move || imp.update_window_minimum()
+            ));
+        }
+
+        fn update_window_minimum(&self) {
+            let obj = self.obj();
+            let Some(window) = self.window() else { return };
+            if !obj.is_mapped() {
+                return;
+            }
+            let (base_w, base_h) = match self.window_request.get() {
+                Some(request) => request,
+                None => {
+                    let request = window.size_request();
+                    self.window_request.set(Some(request));
+                    request
+                }
+            };
+            let min_w = obj.measure(gtk::Orientation::Horizontal, -1).0;
+            let min_h = obj.measure(gtk::Orientation::Vertical, -1).0;
+            window.set_size_request(base_w.max(min_w), base_h.max(min_h));
         }
 
         fn player(&self) -> SwPlayer {

@@ -75,9 +75,11 @@ cover {
   background: #d8d8d8;
 }
 
-/* The speaker face: 210px wide, holding the dots artwork centred in it. */
+/* The speaker face: 210x108, holding the dots artwork centred in it. */
 .gadget-modern-speaker {
   min-width: 210px;
+  /* MR !465's speaker face is 210x108, which sets the gadget's height. */
+  min-height: 108px;
   background: white url('resource://de/haeckerfelix/Shortwave/assets/images/speaker.svg') center no-repeat;
 }
 
@@ -98,15 +100,18 @@ cover {
      out of it below, so only the display ends up crossing the artwork. */
 }
 
-/* The transport buttons sit on the blank part of the speaker face, to the
-   right of the dots, so undo the column's overlap for them. */
+/* The transport buttons sit on the grey panel, so undo the column's 107px
+   overlap for them, plus 12px to place the first button where MR !465 has it.
+   The small end margin keeps the display a little past the last button when
+   the window is at its minimum width. */
 .gadget-modern-controls {
-  margin-left: 107px;
+  margin-left: 119px;
+  margin-right: 4px;
 }
 
 .gadget-modern-controls:dir(rtl) {
-  margin-left: 0;
-  margin-right: 107px;
+  margin-left: 4px;
+  margin-right: 119px;
 }
 
 .gadget-modern-content:dir(rtl) {
@@ -124,6 +129,8 @@ cover {
     inset 0 2px 4px 0 #4c7e9d,
     0 1px 0 color-mix(in srgb, white 40%, transparent);
   min-width: 0;
+  /* MR !465's display is 52px tall; its text is centred in it. */
+  min-height: 52px;
 }
 
 .gadget-modern-display:dir(rtl) {

@@ -4,10 +4,12 @@
     <property name="child">
       <object class="GtkStack" id="gadget_style_stack">
         <property name="transition-type">none</property>
-        <!-- Each style keeps its own minimum width. Homogeneous stacks report
-             the widest page's minimum, which would let a long track title in
-             the classic style force the modern style's window wide. -->
+        <!-- Each style keeps its own minimum size. Homogeneous stacks report
+             the largest page's minimum, which would let a long track title in
+             the classic style force the modern style's window wide, and the
+             modern style's 108px face force the classic style's window tall. -->
         <property name="hhomogeneous">False</property>
+        <property name="vhomogeneous">False</property>
         <child>
           <object class="GtkStackPage">
             <property name="name">classic</property>
@@ -268,22 +270,42 @@
                       <class name="gadget-modern-content" />
                     </style>
                     <child>
+                      <!-- The transport buttons keep MR !465's placement at
+                           every width: fixed slots packed from the start of
+                           the grey panel, instead of each taking an equal share
+                           of the column (which spread them apart as the window
+                           grew). A new button (previous/next station) is just
+                           another slot, and raises the minimum width by itself. -->
                       <object class="GtkBox" id="modern_controls">
-                        <property name="halign">fill</property>
+                        <property name="halign">start</property>
                         <property name="valign">center</property>
                         <property name="homogeneous">True</property>
+                        <property name="spacing">24</property>
                         <style>
                           <class name="gadget-modern-controls" />
                         </style>
                         <child>
                           <object class="GtkStack" id="modern_playback_button_stack">
                             <property name="halign">center</property>
+                            <!-- Page names match SwPlaybackState, as in the classic
+                                 style, so the stack follows the player: play while
+                                 stopped, stop while playing, a spinner while loading. -->
+                            <binding name="visible_child_name">
+                              <lookup name="state" type="SwPlayer">
+                                <lookup name="player">SwPlayerGadget</lookup>
+                              </lookup>
+                            </binding>
+                            <binding name="sensitive">
+                              <lookup name="has-station" type="SwPlayer">
+                                <lookup name="player">SwPlayerGadget</lookup>
+                              </lookup>
+                            </binding>
                             <child>
                               <object class="GtkStackPage">
-                                <property name="name">start_playback</property>
+                                <property name="name">Stopped</property>
                                 <property name="child">
                                   <object class="GtkButton" id="modern_start_playback_button">
-                                    <property name="action_name">player.toggle-playback</property>
+                                    <property name="action_name">player.start-playback</property>
                                     <property name="icon_name">media-playback-start-symbolic</property>
                                     <property name="tooltip_text" translatable="yes">Play</property>
                                     <style>
@@ -295,10 +317,10 @@
                             </child>
                             <child>
                               <object class="GtkStackPage">
-                                <property name="name">stop_playback</property>
+                                <property name="name">Playing</property>
                                 <property name="child">
                                   <object class="GtkButton" id="modern_stop_playback_button">
-                                    <property name="action_name">player.toggle-playback</property>
+                                    <property name="action_name">player.stop-playback</property>
                                     <property name="icon_name">media-playback-stop-symbolic</property>
                                     <property name="tooltip_text" translatable="yes">Stop</property>
                                     <style>
@@ -310,9 +332,11 @@
                             </child>
                             <child>
                               <object class="GtkStackPage">
-                                <property name="name">loading</property>
+                                <property name="name">Loading</property>
                                 <property name="child">
                                   <object class="GtkButton" id="modern_loading_button">
+                                    <property name="action_name">player.stop-playback</property>
+                                    <property name="tooltip_text" translatable="yes">Buffering…</property>
                                     <child>
                                       <object class="AdwSpinner" />
                                     </child>
@@ -325,10 +349,11 @@
                             </child>
                             <child>
                               <object class="GtkStackPage">
-                                <property name="name">error</property>
+                                <property name="name">Failure</property>
                                 <property name="child">
                                   <object class="GtkButton" id="modern_error_button">
-                                    <property name="action_name">player.playback-error</property>
+                                    <property name="action_name">player.start-playback</property>
+                                    <property name="tooltip_text" translatable="yes">Play</property>
                                     <property name="icon_name">dialog-error-symbolic</property>
                                     <style>
                                       <class name="destructive-action" />
