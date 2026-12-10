@@ -4,10 +4,12 @@
     <property name="child">
       <object class="GtkStack" id="gadget_style_stack">
         <property name="transition-type">none</property>
-        <!-- Each style keeps its own minimum width. Homogeneous stacks report
-             the widest page's minimum, which would let a long track title in
-             the classic style force the modern style's window wide. -->
+        <!-- Each style keeps its own minimum size. Homogeneous stacks report
+             the largest page's minimum, which would let a long track title in
+             the classic style force the modern style's window wide, and the
+             modern style's 108px face force the classic style's window tall. -->
         <property name="hhomogeneous">False</property>
+        <property name="vhomogeneous">False</property>
         <child>
           <object class="GtkStackPage">
             <property name="name">classic</property>
