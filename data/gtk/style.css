@@ -75,42 +75,43 @@ cover {
   background: #d8d8d8;
 }
 
-/* The speaker face. 210px wide, holding the 180x90 dots artwork centred in it;
-   the content starts 98px before its right edge (see .gadget-modern-content),
-   i.e. 112px from the left, which is where the artwork has no dots. */
+/* The speaker face: 210px wide, holding the dots artwork centred in it. */
 .gadget-modern-speaker {
   min-width: 210px;
-  min-height: 90px;
-  background-color: white;
-  background-image: url('resource://de/haeckerfelix/Shortwave/assets/images/speaker.svg');
-  background-position: center;
-  background-repeat: no-repeat;
+  background: white url('resource://de/haeckerfelix/Shortwave/assets/images/speaker.svg') center no-repeat;
 }
 
 .gadget-modern-speaker:dir(rtl) {
   transform: scaleX(-1);
 }
 
-/* 210px face width - 112px display start = 98px of overlap. */
+/* The content column overlaps the speaker face's dotted area, as in MR !465.
+   107px is the width of the dot field in speaker.svg; the remaining 103px of
+   the face is blank, which is where the transport buttons sit. The margin goes
+   on the column, not on the display: GTK subtracts a negative margin from the
+   child's minimum width, and the display's minimum is deliberately zero, which
+   would underflow. The column always has the buttons' minimum to spare. */
 .gadget-modern-content {
-  margin-left: -98px;
+  min-width: 0;
+  margin-left: -107px;
+  /* The whole column overlaps the dot field; the transport row is pushed back
+     out of it below, so only the display ends up crossing the artwork. */
 }
 
-.gadget-modern-content:dir(rtl) {
-  margin-left: 0;
-  margin-right: -98px;
-}
-
-/* The transport row starts where the speaker face ends: the content is pulled
-   98px over the face, so the same 98px puts the buttons after the dots. */
+/* The transport buttons sit on the blank part of the speaker face, to the
+   right of the dots, so undo the column's overlap for them. */
 .gadget-modern-controls {
-  margin-left: 98px;
-  padding: 2px 4px 0 0;
+  margin-left: 107px;
 }
 
 .gadget-modern-controls:dir(rtl) {
   margin-left: 0;
-  margin-right: 98px;
+  margin-right: 107px;
+}
+
+.gadget-modern-content:dir(rtl) {
+  margin-left: 0;
+  margin-right: -107px;
 }
 
 .gadget-modern-display {
@@ -122,21 +123,18 @@ cover {
   box-shadow:
     inset 0 2px 4px 0 #4c7e9d,
     0 1px 0 color-mix(in srgb, white 40%, transparent);
+  min-width: 0;
 }
 
-.gadget-modern-text {
-  padding: 4px 9px;
+.gadget-modern-display:dir(rtl) {
+  margin-left: 0;
 }
 
-.gadget-modern-window-controls {
-  padding: 0 10px;
-}
-
-.gadget-modern-title {
+.gadget-modern-display-title {
   font-weight: bold;
 }
 
-.gadget-modern-divider {
+.gadget-modern-display-divider {
   border-top: 1px solid;
   margin-top: 3px;
 }

@@ -43,6 +43,16 @@ mod imp {
         #[template_child]
         modern_volume_control: TemplateChild<SwVolumeControl>,
         #[template_child]
+        modern_speaker: TemplateChild<gtk::Box>,
+        #[template_child]
+        modern_playback_button_stack: TemplateChild<gtk::Stack>,
+        #[template_child]
+        modern_volume_button: TemplateChild<gtk::VolumeButton>,
+        #[template_child]
+        modern_window_controls: TemplateChild<gtk::Box>,
+        #[template_child]
+        modern_content: TemplateChild<gtk::Box>,
+        #[template_child]
         gadget_brand_label: TemplateChild<gtk::Label>,
 
         #[property(get=Self::player)]
@@ -104,7 +114,32 @@ mod imp {
         }
     }
 
-    impl WidgetImpl for SwPlayerGadget {}
+    impl WidgetImpl for SwPlayerGadget {
+        fn measure(&self, orientation: gtk::Orientation, for_size: i32) -> (i32, i32, i32, i32) {
+            let (min, nat, min_b, nat_b) = self.parent_measure(orientation, for_size);
+
+            // The gadget window must never be smaller than the row of buttons.
+            // Measuring that from the widgets themselves means adding a button
+            // raises the floor on its own, instead of a constant going stale.
+            let modern = self.gadget_style_stack.visible_child_name().as_deref() == Some("modern");
+            if orientation == gtk::Orientation::Horizontal && modern {
+                let width = |w: &gtk::Widget| w.measure(gtk::Orientation::Horizontal, -1).1;
+                // The display may shrink to nothing. The content column is
+                // pulled over the speaker face by a negative CSS margin, so
+                // that much of the face is not extra width. Reading the margin
+                // from the widget keeps this in step with the stylesheet.
+                let overlap = -self.modern_content.margin_start();
+                let floor = width(self.modern_speaker.upcast_ref())
+                    + width(self.modern_playback_button_stack.upcast_ref())
+                    + width(self.modern_volume_button.upcast_ref())
+                    + width(self.modern_window_controls.upcast_ref())
+                    - overlap;
+                let floor = floor.max(0);
+                return (min.max(floor), nat.max(floor), min_b, nat_b);
+            }
+            (min, nat, min_b, nat_b)
+        }
+    }
 
     impl BinImpl for SwPlayerGadget {}
 
