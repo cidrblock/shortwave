@@ -49,6 +49,14 @@
     <key name="gadget-player-style" type="s">
       <default>"classic"</default>
     </key>
+    <key name="color-scheme" type="s">
+      <choices>
+        <choice value="system"/>
+        <choice value="light"/>
+        <choice value="dark"/>
+      </choices>
+      <default>"system"</default>
+    </key>
     <key name="background-playback" type="b">
       <default>false</default>
     </key>

@@ -50,6 +50,8 @@ mod imp {
         background_playback: Cell<bool>,
 
         inhibit_cookie: Cell<u32>,
+        // Needs to be kept alive to receive change notifications
+        settings: cell::OnceCell<gio::Settings>,
         pub background_hold: RefCell<Option<gio::ApplicationHoldGuard>>,
         #[cfg(all(unix, not(target_os = "macos")))]
         pub background_proxy: cell::OnceCell<ashpd::desktop::background::BackgroundProxy>,
@@ -206,6 +208,14 @@ mod imp {
                 &*self.obj(),
                 "background-playback",
             );
+
+            // Apply the preferred color scheme, and follow changes
+            Self::apply_color_scheme();
+            let settings = settings_manager::settings();
+            settings.connect_changed(Some(&Key::ColorScheme.to_string()), |_, _| {
+                Self::apply_color_scheme()
+            });
+            self.settings.set(settings).unwrap();
         }
 
         fn activate(&self) {
@@ -240,6 +250,15 @@ mod imp {
     impl AdwApplicationImpl for SwApplication {}
 
     impl SwApplication {
+        fn apply_color_scheme() {
+            let scheme = match settings_manager::string(Key::ColorScheme).as_str() {
+                "light" => adw::ColorScheme::ForceLight,
+                "dark" => adw::ColorScheme::ForceDark,
+                _ => adw::ColorScheme::Default,
+            };
+            adw::StyleManager::default().set_color_scheme(scheme);
+        }
+
         fn library(&self) -> SwLibrary {
             self.library.get().unwrap().clone()
         }
