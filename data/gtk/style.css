@@ -129,6 +129,8 @@ cover {
     inset 0 2px 4px 0 #4c7e9d,
     0 1px 0 color-mix(in srgb, white 40%, transparent);
   min-width: 0;
+  /* MR !465's display is 52px tall; its text is centred in it. */
+  min-height: 52px;
 }
 
 .gadget-modern-display:dir(rtl) {
