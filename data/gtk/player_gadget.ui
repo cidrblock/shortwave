@@ -236,6 +236,7 @@
               <object class="GtkOverlay" id="modern_controller">
                 <property name="hexpand">True</property>
                 <property name="vexpand">True</property>
+                <property name="width_request">340</property>
                 <property name="child">
                   <object class="GtkBox">
                     <property name="height_request">90</property>
@@ -260,7 +261,7 @@
                       <object class="GtkBox">
                         <property name="valign">center</property>
                         <property name="halign">fill</property>
-                        <property name="homogeneous">True</property>
+                        <property name="spacing">12</property>
                         <property name="margin_start">104</property>
                         <child>
                           <object class="GtkStack" id="modern_playback_button_stack">
