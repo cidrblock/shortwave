@@ -17,6 +17,7 @@
 mod player_gadget;
 mod player_toolbar;
 mod player_view;
+mod scrolling_label;
 
 pub use player_gadget::SwPlayerGadget;
 pub use player_toolbar::SwPlayerToolbar;
