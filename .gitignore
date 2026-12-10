@@ -47,3 +47,7 @@ shortwave.pot
 !.pixi/config.toml
 xdg-home
 *.conda
+# Local Flatpak build output (see .github/workflows/flatpak.yml)
+/.flatpak-builder/
+/repo/
+/builddir/

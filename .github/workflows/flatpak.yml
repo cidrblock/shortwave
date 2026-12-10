@@ -1,0 +1,159 @@
+name: Flatpak
+
+# Builds an installable .flatpak bundle of this branch and attaches it to the
+# run.
+#
+# It is built with -Dprofile=default, i.e. as a release build: the app id has no
+# .Devel suffix, so it also carries no development styling (the hazard tape
+# libadwaita draws over the headerbar for development builds).
+#
+#   flatpak install --user ./de.haeckerfelix.Shortwave.flatpak
+#   flatpak run de.haeckerfelix.Shortwave
+#
+# Because the id matches the release app, installing this bundle replaces a
+# Flathub install of Shortwave rather than sitting next to it.
+
+on:
+  push:
+    branches:
+      - build
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+concurrency:
+  group: flatpak-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+env:
+  BUNDLE: de.haeckerfelix.Shortwave.flatpak
+  MANIFEST: .github/flatpak/de.haeckerfelix.Shortwave.json
+  APP_ID: de.haeckerfelix.Shortwave
+  BRANCH: master
+  RUNTIME_REPO: https://flathub.org/repo/flathub.flatpakrepo
+
+jobs:
+  flatpak:
+    name: Build Flatpak
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Install flatpak-builder
+        run: |
+          sudo apt-get update
+          # elfutils provides eu-strip, which flatpak-builder shells out to
+          # when it splits debug info out of built modules.
+          sudo apt-get install -y --no-install-recommends \
+            flatpak flatpak-builder elfutils
+          sudo apt-get install -y --no-install-recommends debugedit || true
+          flatpak --version
+          flatpak-builder --version
+
+      - name: Restore runtime and build cache
+        id: runtime-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            ~/.local/share/flatpak
+            .flatpak-builder
+          key: flatpak-${{ hashFiles('.github/flatpak/*.json') }}
+          restore-keys: |
+            flatpak-
+
+      - name: Allow unprivileged user namespaces
+        # Ubuntu 24.04 runners ship kernel.apparmor_restrict_unprivileged_userns=1,
+        # which stops bwrap from creating a namespace, so flatpak-builder dies
+        # at the first build step with "Operation not permitted".
+        run: |
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
+          cat /proc/sys/kernel/apparmor_restrict_unprivileged_userns 2>/dev/null || true
+
+      - name: Add Flathub remote
+        run: flatpak remote-add --user --if-not-exists flathub "$RUNTIME_REPO"
+
+      - name: Build
+        run: |
+          set -o pipefail
+          flatpak-builder \
+            --user \
+            --install-deps-from=flathub \
+            --repo=repo \
+            --state-dir=.flatpak-builder/state \
+            --force-clean \
+            builddir \
+            "$MANIFEST" 2>&1 | tee "$RUNNER_TEMP/build.log"
+
+      - name: Report build log on failure
+        if: failure()
+        run: |
+          # Reading a run's log needs a token; annotations on a public
+          # repository do not, so surface the interesting part of the log where
+          # the run page shows it. GitHub caps annotations per step, hence tail.
+          LOG="$RUNNER_TEMP/build.log"
+          LINES="$(grep -iE 'error|fatal|fail|cannot|unable|bwrap|namespace' "$LOG" 2>/dev/null | tail -n 8)"
+          [ -z "$LINES" ] && LINES="$(tail -n 5 "$LOG" 2>/dev/null)"
+          printf '%s\n' "$LINES" | while IFS= read -r line; do
+            echo "::error title=flatpak-builder::$(printf '%s' "$line" | sed 's/%/%25/g')"
+          done
+
+      - name: Save runtime and build cache
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            ~/.local/share/flatpak
+            .flatpak-builder
+          key: ${{ steps.runtime-cache.outputs.cache-primary-key }}
+
+      - name: Bundle
+        run: |
+          flatpak build-bundle \
+            --runtime-repo="$RUNTIME_REPO" \
+            repo "$BUNDLE" "$APP_ID" "$BRANCH"
+          ls -lh "$BUNDLE"
+
+      - name: Smoke test the bundle
+        run: |
+          # Importing proves the bundle is well formed; the app itself needs a
+          # display, so only check that the binary and schema landed in the app.
+          flatpak install --user --noninteractive -y --no-deps "$PWD/$BUNDLE"
+          flatpak info --user "$APP_ID" | head -n 10
+          LOC="$(flatpak info --user --show-location "$APP_ID")"
+          test -x "$LOC/files/bin/shortwave"
+          test -f "$LOC/files/share/glib-2.0/schemas/gschemas.compiled"
+          flatpak uninstall --user --noninteractive -y "$APP_ID"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.BUNDLE }}
+          path: ${{ env.BUNDLE }}
+          retention-days: 90
+
+      - name: Attach bundle to release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 \
+            && gh release upload "$GITHUB_REF_NAME" "$BUNDLE" --clobber --repo "$GITHUB_REPOSITORY" \
+            || gh release create "$GITHUB_REF_NAME" "$BUNDLE" --repo "$GITHUB_REPOSITORY" \
+                 --title "$GITHUB_REF_NAME" --notes "Flatpak build of $GITHUB_SHA"
+
+      - name: Summary
+        run: |
+          {
+            echo "### Flatpak bundle"
+            echo
+            echo "\`$BUNDLE\` ($(du -h "$BUNDLE" | cut -f1)), from \`$GITHUB_SHA\`"
+            echo
+            echo '```'
+            echo "flatpak install --user ./$BUNDLE"
+            echo "flatpak run $APP_ID"
+            echo '```'
+          } >>"$GITHUB_STEP_SUMMARY"
