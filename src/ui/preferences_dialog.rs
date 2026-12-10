@@ -35,6 +35,9 @@ mod imp {
         #[template_child]
         notifications_switch: TemplateChild<gtk::Switch>,
 
+        // Appearance
+        #[template_child]
+        color_scheme_row: TemplateChild<adw::ComboRow>,
         #[template_child]
         gadget_player_style_row: TemplateChild<adw::ComboRow>,
 
@@ -77,6 +80,23 @@ mod imp {
                 &*self.notifications_switch,
                 "active",
             );
+
+            // Appearance
+            self.color_scheme_row.set_selected(
+                match settings_manager::string(Key::ColorScheme).as_str() {
+                    "light" => 1,
+                    "dark" => 2,
+                    _ => 0,
+                },
+            );
+            self.color_scheme_row.connect_selected_notify(|row| {
+                let scheme = match row.selected() {
+                    1 => "light",
+                    2 => "dark",
+                    _ => "system",
+                };
+                settings_manager::set_string(Key::ColorScheme, scheme.to_string());
+            });
 
             self.gadget_player_style_row.set_selected(
                 if settings_manager::string(Key::GadgetPlayerStyle) == "modern" {

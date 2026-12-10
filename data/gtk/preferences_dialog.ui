@@ -36,6 +36,26 @@
                 </child>
               </object>
             </child>
+          </object>
+        </child>
+        <child>
+          <object class="AdwPreferencesGroup">
+            <property name="title" translatable="yes" comments="Translators: This is a preferences group title">Appearance</property>
+            <child>
+              <object class="AdwComboRow" id="color_scheme_row">
+                <property name="title" translatable="yes">_Theme</property>
+                <property name="use_underline">True</property>
+                <property name="model">
+                  <object class="GtkStringList">
+                    <items>
+                      <item translatable="yes" comments="Translators: Follow the system color scheme">System</item>
+                      <item translatable="yes">Light</item>
+                      <item translatable="yes">Dark</item>
+                    </items>
+                  </object>
+                </property>
+              </object>
+            </child>
             <child>
               <object class="AdwComboRow" id="gadget_player_style_row">
                 <property name="title" translatable="yes" comments="Translators: Refers to the mini player window">Mini Player _Style</property>

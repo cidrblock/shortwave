@@ -42,6 +42,7 @@ pub enum Key {
     WindowPreviousHeight,
 
     BackgroundPlayback,
+    ColorScheme,
     GadgetPlayerStyle,
     Notifications,
 }
