@@ -233,36 +233,43 @@
           <object class="GtkStackPage">
             <property name="name">modern</property>
             <property name="child">
-              <object class="GtkOverlay" id="modern_controller">
+              <object class="GtkBox" id="modern_controller">
                 <property name="hexpand">True</property>
                 <property name="vexpand">True</property>
-                <property name="width_request">340</property>
-                <property name="child">
-                  <object class="GtkBox">
-                    <property name="height_request">90</property>
-                    <property name="width_request">210</property>
-                    <property name="valign">fill</property>
+                <style>
+                  <class name="gadget-modern" />
+                </style>
+                <!-- Speaker face. Its size comes from the stylesheet, next to the
+                     artwork it belongs to, so the display can start inside it. -->
+                <child>
+                  <object class="GtkBox" id="modern_speaker">
                     <property name="halign">start</property>
+                    <property name="valign">fill</property>
                     <style>
                       <class name="gadget-modern-speaker" />
                     </style>
                   </object>
-                </property>
-                <child type="overlay">
-                  <object class="GtkBox">
-                    <property name="valign">center</property>
-                    <property name="orientation">vertical</property>
+                </child>
+                <child>
+                  <object class="GtkBox" id="modern_content">
                     <property name="hexpand">True</property>
-                    <property name="halign">fill</property>
-                    <property name="margin_end">60</property>
-                    <property name="spacing">4</property>
-                    <property name="margin_start">112</property>
+                    <property name="orientation">vertical</property>
+                    <style>
+                      <class name="gadget-modern-content" />
+                    </style>
+                    <!-- Transport and volume in a plain row: every button takes
+                         part in the window's minimum width, so a long title
+                         cannot push them out, and adding a button (previous or
+                         next station) makes the window wider rather than
+                         squeezing the ones already here. -->
                     <child>
-                      <object class="GtkBox">
+                      <object class="GtkBox" id="modern_controls">
+                        <property name="halign">end</property>
                         <property name="valign">center</property>
-                        <property name="halign">fill</property>
                         <property name="spacing">12</property>
-                        <property name="margin_start">104</property>
+                        <style>
+                          <class name="gadget-modern-controls" />
+                        </style>
                         <child>
                           <object class="GtkStack" id="modern_playback_button_stack">
                             <property name="halign">center</property>
@@ -355,36 +362,34 @@
                       </object>
                     </child>
                     <child>
-                      <object class="GtkBox">
-                        <property name="height_request">52</property>
-                        <property name="width_request">120</property>
-                        <property name="halign">fill</property>
-                        <property name="valign">center</property>
-                        <property name="orientation">vertical</property>
+                      <object class="GtkBox" id="modern_display">
                         <property name="hexpand">True</property>
+                        <property name="halign">fill</property>
+                        <property name="valign">fill</property>
+                        <property name="vexpand">True</property>
+                        <property name="orientation">vertical</property>
+                        <style>
+                          <class name="frame" />
+                          <class name="gadget-modern-display" />
+                        </style>
                         <child>
-                          <object class="GtkBox">
-                            <property name="valign">center</property>
-                            <property name="halign">fill</property>
+                          <object class="GtkBox" id="modern_display_text">
                             <property name="orientation">vertical</property>
+                            <property name="valign">center</property>
                             <property name="vexpand">True</property>
-                            <property name="margin_start">9</property>
-                            <property name="margin_end">9</property>
+                            <style>
+                              <class name="gadget-modern-text" />
+                            </style>
+                            <!-- Scrolls inside the display, never widens it. -->
                             <child>
-                              <object class="GtkScrolledWindow" id="modern_station_title_scroller">
-                                <property name="hscrollbar_policy">automatic</property>
-                                <property name="min_content_width">0</property>
-                                <property name="vscrollbar_policy">never</property>
-                                <property name="has_frame">False</property>
-                                <property name="kinetic_scrolling">False</property>
-                                <property name="propagate_natural_height">True</property>
+                              <object class="SwScrollingLabel" id="modern_station_title">
                                 <property name="hexpand">True</property>
                                 <property name="halign">fill</property>
-                                <property name="child">
+                                <child>
                                   <object class="GtkLabel" id="modern_station_title_label">
                                     <property name="halign">start</property>
                                     <property name="label" translatable="yes">No Playback</property>
-                                      <style>
+                                    <style>
                                       <class name="gadget-modern-title" />
                                     </style>
                                     <binding name="label">
@@ -395,7 +400,7 @@
                                       </lookup>
                                     </binding>
                                   </object>
-                                </property>
+                                </child>
                               </object>
                             </child>
                             <child>
@@ -413,20 +418,14 @@
                                       <class name="gadget-modern-divider" />
                                     </style>
                                     <child>
-                                      <object class="GtkScrolledWindow" id="modern_track_scroller">
-                                        <property name="hscrollbar_policy">automatic</property>
-                                        <property name="min_content_width">0</property>
-                                        <property name="vscrollbar_policy">never</property>
-                                        <property name="has_frame">False</property>
-                                        <property name="kinetic_scrolling">False</property>
-                                        <property name="propagate_natural_height">True</property>
+                                      <object class="SwScrollingLabel" id="modern_track">
                                         <property name="hexpand">True</property>
                                         <property name="halign">fill</property>
-                                        <property name="child">
+                                        <child>
                                           <object class="GtkLabel" id="modern_track_label">
                                             <property name="halign">start</property>
                                             <property name="label">subtitle</property>
-                                                      <property name="use_markup">False</property>
+                                            <property name="use_markup">False</property>
                                             <style>
                                               <class name="gadget-modern-subtitle" />
                                             </style>
@@ -438,7 +437,7 @@
                                               </lookup>
                                             </binding>
                                           </object>
-                                        </property>
+                                        </child>
                                       </object>
                                     </child>
                                   </object>
@@ -447,22 +446,21 @@
                             </child>
                           </object>
                         </child>
-                        <style>
-                          <class name="frame" />
-                          <class name="gadget-modern-display" />
-                        </style>
                       </object>
                     </child>
                   </object>
                 </child>
-                <child type="overlay">
-                  <object class="GtkBox">
+                <!-- Window controls keep their own column, so the display and the
+                     transport row can never reach underneath them. -->
+                <child>
+                  <object class="GtkBox" id="modern_window_controls">
                     <property name="halign">end</property>
                     <property name="valign">center</property>
                     <property name="orientation">vertical</property>
-                    <property name="spacing">18</property>
-                    <property name="margin_start">10</property>
-                    <property name="margin_end">10</property>
+                    <property name="spacing">10</property>
+                    <style>
+                      <class name="gadget-modern-window-controls" />
+                    </style>
                     <child>
                       <object class="GtkButton" id="modern_close_button">
                         <property name="valign">center</property>
@@ -488,9 +486,6 @@
                     </child>
                   </object>
                 </child>
-                <style>
-                  <class name="gadget-modern" />
-                </style>
               </object>
             </property>
           </object>

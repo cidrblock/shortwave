@@ -27,7 +27,7 @@ use crate::app::SwApplication;
 use crate::audio::SwPlayer;
 use crate::settings::{Key, settings_manager};
 use crate::ui::SwVolumeControl;
-use crate::ui::player::scrolling_label;
+use crate::ui::player::scrolling_label::ScrollingLabel;
 
 mod imp {
     use super::*;
@@ -44,14 +44,6 @@ mod imp {
         modern_volume_control: TemplateChild<SwVolumeControl>,
         #[template_child]
         gadget_brand_label: TemplateChild<gtk::Label>,
-        #[template_child]
-        modern_station_title_scroller: TemplateChild<gtk::ScrolledWindow>,
-        #[template_child]
-        modern_station_title_label: TemplateChild<gtk::Label>,
-        #[template_child]
-        modern_track_scroller: TemplateChild<gtk::ScrolledWindow>,
-        #[template_child]
-        modern_track_label: TemplateChild<gtk::Label>,
 
         #[property(get=Self::player)]
         pub player: PhantomData<SwPlayer>,
@@ -65,6 +57,10 @@ mod imp {
 
         fn class_init(klass: &mut Self::Class) {
             Self::bind_template(klass);
+
+            // Types named in the template have to be registered before it is
+            // first built, which happens when this type is instantiated.
+            ScrollingLabel::static_type();
         }
 
         fn instance_init(obj: &subclass::InitializingObject<Self>) {
@@ -93,13 +89,6 @@ mod imp {
                     .bidirectional()
                     .build();
             }
-
-            // Long titles scroll in the modern display instead of being cut off.
-            scrolling_label::marquee(
-                &self.modern_station_title_scroller,
-                &self.modern_station_title_label,
-            );
-            scrolling_label::marquee(&self.modern_track_scroller, &self.modern_track_label);
 
             self.apply_style();
             settings_manager::settings().connect_changed(

@@ -63,19 +63,54 @@ cover {
 }
 
 /* Gadget player, "modern" style. Selected via Preferences; the classic
-   wood/metal styling above stays untouched. */
+   wood/metal styling above stays untouched.
+
+   Layout note: the player is a plain row of three children (speaker face,
+   content, window controls), so every widget in it is measured and takes part
+   in the window's minimum size. The display reaching into the speaker face is
+   done here, with a negative margin on the content, instead of with an overlay:
+   an overlay child is not measured, so a long title could push the controls
+   outside the window. */
 .gadget-modern {
   background: #d8d8d8;
 }
 
+/* The speaker face. 210px wide, holding the 180x90 dots artwork centred in it;
+   the content starts 98px before its right edge (see .gadget-modern-content),
+   i.e. 112px from the left, which is where the artwork has no dots. */
 .gadget-modern-speaker {
-  background: white
-    url('resource://de/haeckerfelix/Shortwave/assets/images/speaker.svg') center
-    no-repeat;
+  min-width: 210px;
+  min-height: 90px;
+  background-color: white;
+  background-image: url('resource://de/haeckerfelix/Shortwave/assets/images/speaker.svg');
+  background-position: center;
+  background-repeat: no-repeat;
 }
 
 .gadget-modern-speaker:dir(rtl) {
   transform: scaleX(-1);
+}
+
+/* 210px face width - 112px display start = 98px of overlap. */
+.gadget-modern-content {
+  margin-left: -98px;
+}
+
+.gadget-modern-content:dir(rtl) {
+  margin-left: 0;
+  margin-right: -98px;
+}
+
+/* The transport row starts where the speaker face ends: the content is pulled
+   98px over the face, so the same 98px puts the buttons after the dots. */
+.gadget-modern-controls {
+  margin-left: 98px;
+  padding: 2px 4px 0 0;
+}
+
+.gadget-modern-controls:dir(rtl) {
+  margin-left: 0;
+  margin-right: 98px;
 }
 
 .gadget-modern-display {
@@ -89,10 +124,12 @@ cover {
     0 1px 0 color-mix(in srgb, white 40%, transparent);
 }
 
-.gadget-modern-display scrollbar {
-  opacity: 0;
-  min-width: 0;
-  min-height: 0;
+.gadget-modern-text {
+  padding: 4px 9px;
+}
+
+.gadget-modern-window-controls {
+  padding: 0 10px;
 }
 
 .gadget-modern-title {
@@ -152,6 +189,7 @@ cover {
     color: black;
   }
 }
+
 
 .map-pin {
   color: black;
